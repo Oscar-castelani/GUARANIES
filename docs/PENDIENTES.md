@@ -14,3 +14,10 @@ Metas de canasta (6), cosecha (15) y umbral de fuego (≥2 casas), puntos por es
 
 ## Otros
 Sonidos: solo tonos sintéticos simples, sin música. Portada: la integra el usuario. URL final: se define al publicar.
+
+## Cuentos (nuevo)
+- Los 4 cuentos (yerba mate, Pombero, Yaguareté-Abá, Irupé) son **versiones adaptadas y resumidas** para chicos, escritas a partir de lo que pasó el equipo y de versiones conocidas. Existen otras versiones; **revisar con fuentes** antes de presentarlos.
+- En la leyenda de la yerba mate el anciano **espanta** al yaguareté con su flecha (el texto original decía que lo mataba): se suavizó por la regla de no mostrar violencia.
+- En el Yaguareté-Abá se omitió la parte de «vengarse de sus enemigos» por la misma razón.
+- Las ilustraciones de personajes (mujeres, anciano, Pombero, yaguareté) están dibujadas por código, igual que el resto: son una aproximación, no ilustración profesional ni verificada culturalmente.
+- Los textos se editan en `js/stories.js` (máx. 10 páginas por cuento, incluida la carátula).

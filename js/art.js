@@ -168,8 +168,8 @@ const Art = (function () {
 
   /* ---------- CAZADOR + ARCO ---------- */
   const HUNTER = { w: 150, h: 272, shoulder: { x: 88, y: 108 }, far: { x: 56, y: 110 } };
-  function hunter() {
-    return cache('hunter', () => mk(HUNTER.w, HUNTER.h, x => {
+  function hunterSprite(hair, key) {
+    return cache(key, () => mk(HUNTER.w, HUNTER.h, x => {
       const skin = ['#bd6a3c', '#8f4d27'];
       // carcaj (detrás)
       x.save(); x.translate(44, 104); x.rotate(-.38); x.fillStyle = lg(x, -9, 0, 9, 0, [[0, '#6e4527'], [1, '#4a2c16']]); x.beginPath(); x.moveTo(-8, 0); x.lineTo(8, 0); x.lineTo(6, 78); x.lineTo(-6, 78); x.closePath(); x.fill();
@@ -190,7 +190,7 @@ const Art = (function () {
       x.fillStyle = lg(x, 56, 40, 92, 84, [[0, '#bf7c47'], [1, '#8f552b']]); ell(x, 76, 64, 19, 23); x.fill();
       x.fillStyle = '#9a5e32'; ell(x, 59, 66, 3.5, 5); x.fill();
       // pelo
-      x.fillStyle = '#12100e'; x.beginPath(); x.moveTo(54, 66); x.bezierCurveTo(46, 34, 66, 36, 78, 38); x.bezierCurveTo(94, 40, 98, 52, 95, 56); x.bezierCurveTo(88, 50, 70, 50, 62, 56); x.lineTo(60, 80); x.bezierCurveTo(54, 80, 52, 74, 54, 66); x.closePath(); x.fill();
+      x.fillStyle = hair; x.beginPath(); x.moveTo(54, 66); x.bezierCurveTo(46, 34, 66, 36, 78, 38); x.bezierCurveTo(94, 40, 98, 52, 95, 56); x.bezierCurveTo(88, 50, 70, 50, 62, 56); x.lineTo(60, 80); x.bezierCurveTo(54, 80, 52, 74, 54, 66); x.closePath(); x.fill();
       x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 1; for (let i = 0; i < 6; i++) { x.beginPath(); x.moveTo(60 + i * 6, 42); x.quadraticCurveTo(58 + i * 6, 52, 56 + i * 5, 62); x.stroke(); }
       // diadema + plumas
       x.fillStyle = '#c4301f'; x.save(); x.translate(76, 50); x.rotate(-.1); x.fillRect(-22, -3, 44, 6); x.fillStyle = '#efdca8'; for (let i = 0; i < 5; i++) x.fillRect(-18 + i * 9, -3, 3, 6); x.restore();
@@ -205,6 +205,7 @@ const Art = (function () {
       x.fillStyle = '#c4301f'; for (let i = 0; i < 4; i++) { ell(x, 66 + i * 7, 108 + Math.sin(i * 1.05) * 4, 2.2, 2.2); x.fill(); }
     }));
   }
+  const hunter = () => hunterSprite('#12100e', 'hunter'), elder = () => hunterSprite('#d4d0c8', 'elder');
   /* Dibuja brazo, arco y flecha (todo dinámico). (sx,sy) = hombro en mundo. ang = ángulo de apuntado. draw = 0..1 tensión; nocked = flecha puesta */
   function drawBow(c, sx, sy, fx, fy, ang, draw, nocked) {
     const reach = 50, hx = sx + Math.cos(ang) * reach, hy = sy + Math.sin(ang) * reach;
@@ -244,5 +245,5 @@ const Art = (function () {
     c.restore();
   }
 
-  return { S, cache, rng, mk, shade, lg, rg, ell, blit, leaf, frond, tuft, toucan, bird, BIRDS, BIRD_FEET, ANIMALS, animalSize, drawAnimal, hunter, HUNTER, drawBow, drawArrowShape };
+  return { S, cache, rng, mk, shade, lg, rg, ell, blit, leaf, frond, tuft, toucan, bird, BIRDS, BIRD_FEET, ANIMALS, animalSize, drawAnimal, hunter, elder, HUNTER, drawBow, drawArrowShape };
 })();

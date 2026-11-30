@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <title>Aventura Guaraní</title>
-<link rel="stylesheet" href="css/style.css?v=20261130b">
+<link rel="stylesheet" href="css/style.css?v=20261130c">
 <script>(function(){function s(){var d=document.documentElement;d.style.setProperty("--appH",(window.visualViewport?window.visualViewport.height:window.innerHeight)+"px");d.style.setProperty("--appW",(window.visualViewport?window.visualViewport.width:window.innerWidth)+"px")}s();window.addEventListener("resize",s);window.addEventListener("orientationchange",function(){s();setTimeout(s,120);setTimeout(s,400);setTimeout(s,900)});if(window.visualViewport)window.visualViewport.addEventListener("resize",s)})();</script>
 </head>
 <body>
@@ -20,7 +20,7 @@
 <main id="hub" class="screen">
   <header class="menu-head"><h1>Aventura Guaraní</h1><p>¿Qué querés hacer?</p></header>
   <section id="hubCards" class="cards" aria-label="Secciones"></section>
-  <footer class="menu-foot"><span class="ver">versión 20261130b</span> <button id="muteHub" class="chip" aria-pressed="false">Sonido: sí</button></footer>
+  <footer class="menu-foot"><span class="ver">versión 20261130c</span> <button id="muteHub" class="chip" aria-pressed="false">Sonido: sí</button></footer>
 </main>
 
 <main id="videos" class="screen hidden">
@@ -28,6 +28,22 @@
   <header class="menu-head"><h1>Videos</h1><p>ELIGE UNA TARJETA PARA VER</p></header>
   <section id="videoCards" class="cards" aria-label="Videos"></section>
 </main>
+
+<main id="story" class="screen hidden">
+  <button class="chip backs" data-go="hub" aria-label="Volver al inicio">&#8592; Inicio</button>
+  <header class="menu-head"><h1>Cuentos</h1><p>ELIGE UN CUENTO PARA LEER</p></header>
+  <section id="storyCards" class="cards" aria-label="Cuentos"></section>
+</main>
+
+<section id="reader" class="screen hidden" aria-label="Lector de cuentos">
+  <canvas id="rbg" width="64" height="36" aria-hidden="true"></canvas>
+  <canvas id="rc" aria-hidden="true"></canvas>
+  <div id="rtext" class="pg-text"><h2 id="rtitle"></h2><p id="rbody"></p><small id="rnote"></small></div>
+  <button id="rclose" class="chip" aria-label="Salir del cuento">&#10005; Salir</button>
+  <button id="rprev" class="arrow left" aria-label="Página anterior"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button id="rnext" class="arrow right" aria-label="Página siguiente"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  <div id="rfoot"><span id="rpage"></span><button id="rend" class="big hidden">Elegir otro cuento</button></div>
+</section>
 
 <main id="menu" class="screen hidden">
   <button class="chip backs" data-go="hub" aria-label="Volver al inicio">&#8592; Inicio</button>
@@ -60,7 +76,7 @@
   </div>
 </section>
 
-<div id="splash" role="img" aria-label="Portada: Grupo guaranies"><img src="assets/portada.jpg?v=20261130b" alt="Portada: Grupo guaranies"></div>
+<div id="splash" role="img" aria-label="Portada: Grupo guaranies"><img src="assets/portada.jpg?v=20261130c" alt="Portada: Grupo guaranies"></div>
 <div id="vmodal" class="hidden" role="dialog" aria-modal="true" aria-label="Reproductor de video">
   <div class="vbox"><button id="vclose" class="chip" aria-label="Cerrar video">Cerrar &#10005;</button><div id="vframe"></div><a id="vopen" class="chip" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a></div>
 </div>
@@ -74,18 +90,21 @@
   </div>
 </div>
 <div id="iosTip" class="hidden"><span>Para jugar a <b>pantalla completa</b> en iPhone: tocá <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b>.</span><button id="iosTipOk" class="chip">Entendido</button></div>
-<script src="js/content.js?v=20261130b"></script>
-<script src="js/art.js?v=20261130b"></script>
-<script src="js/art2.js?v=20261130b"></script>
-<script src="js/thumbs.js?v=20261130b"></script>
-<script src="js/core.js?v=20261130b"></script>
-<script src="js/games/arco.js?v=20261130b"></script>
-<script src="js/games/tucanes.js?v=20261130b"></script>
-<script src="js/games/canasta.js?v=20261130b"></script>
-<script src="js/games/cosecha.js?v=20261130b"></script>
-<script src="js/games/fuego.js?v=20261130b"></script>
-<script src="js/games/luciernagas.js?v=20261130b"></script>
-<script src="js/hub.js?v=20261130b"></script>
-<script>Core.init(); Hub.init();</script>
+<script src="js/content.js?v=20261130c"></script>
+<script src="js/art.js?v=20261130c"></script>
+<script src="js/art2.js?v=20261130c"></script>
+<script src="js/thumbs.js?v=20261130c"></script>
+<script src="js/core.js?v=20261130c"></script>
+<script src="js/games/arco.js?v=20261130c"></script>
+<script src="js/games/tucanes.js?v=20261130c"></script>
+<script src="js/games/canasta.js?v=20261130c"></script>
+<script src="js/games/cosecha.js?v=20261130c"></script>
+<script src="js/games/fuego.js?v=20261130c"></script>
+<script src="js/games/luciernagas.js?v=20261130c"></script>
+<script src="js/story-art.js?v=20261130c"></script>
+<script src="js/stories.js?v=20261130c"></script>
+<script src="js/story.js?v=20261130c"></script>
+<script src="js/hub.js?v=20261130c"></script>
+<script>Core.init(); Hub.init(); Story.init();</script>
 </body>
 </html>

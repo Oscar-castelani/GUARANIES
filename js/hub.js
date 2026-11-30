@@ -27,7 +27,7 @@ const Hub = (function () {
       thumb: (c, w, h) => Art.thumbs.hubGames(c, w, h) },
     { id: 'hubVideos', title: 'Videos', blurb: 'Mirá videos sobre los guaraníes.', go: () => Core.showSection('videos'),
       thumb: (c, w, h) => Art.thumbs.hubVideos(c, w, h) },
-    { id: 'hubStory', title: 'Cuento', blurb: 'Una historia para leer y jugar.', soon: true, go: () => toast('El cuento estará muy pronto'),
+    { id: 'hubStory', title: 'Cuentos', blurb: 'Leyendas guaraníes para leer.', go: () => Core.showSection('story'),
       thumb: (c, w, h) => Art.thumbs.hubStory(c, w, h) }
   ];
 

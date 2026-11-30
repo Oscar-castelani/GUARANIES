@@ -4,7 +4,7 @@ Sitio estático (HTML5 + CSS + JavaScript, Canvas 2D, sin dependencias ni servid
 Al abrir muestra 3 segundos la portada (`assets/portada.jpg`, reemplazable) y luego el menú de juegos; se puede saltar tocando.
 
 ## Estructura de pantallas
-Portada (3 s) → **Inicio** (tarjetas: Juegos, Videos, Cuento *(próximamente)*) → cada sección, con botón «← Inicio».
+Portada (3 s) → **Inicio** (tarjetas: Juegos, Videos, Cuentos) → cada sección, con botón «← Inicio».
 Los videos y sus títulos se editan en `js/content.js` (`VIDEOS`). Las vistas previas usan la miniatura de YouTube y el reproductor se abre dentro del sitio.
 
 ## Juegos
