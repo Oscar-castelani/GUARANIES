@@ -107,3 +107,4 @@ body.hudov #hud{position:absolute;left:0;right:0;top:0;z-index:20;background:lin
 @media (max-height:460px){#vframe:not(.short){width:min(100%,calc((100dvh - 70px)*16/9))}}
 @media (orientation:landscape) and (max-height:460px){.links a small{display:none}.links p{display:none}}
 #iosTip{width:min(560px,94vw)}#iosTip span{min-width:0}
+.ver{display:inline-block;margin-right:10px;font-size:11px;opacity:.55;vertical-align:middle}
