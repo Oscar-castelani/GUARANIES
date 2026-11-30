@@ -9,7 +9,7 @@ Core.register({
     let flies, parts, flights, got, spawnT, t, bg, shake;
     function spawn() {
       const prog = Math.min(1, t / C.time), gold = Math.random() < .12;
-      flies.push({ x: 60 + Math.random() * 840, y: 120 + Math.random() * 320, bx: 0, by: 0, ph: Math.random() * 6, age: 0, life: (3.8 - 2.0 * prog) * (gold ? .75 : 1), gold, dead: 0, vx: (Math.random() - .5) * 26, vy: (Math.random() - .5) * 18 });
+      flies.push({ x: 60 + Math.random() * 840, y: 135 + Math.random() * 300, bx: 0, by: 0, ph: Math.random() * 6, age: 0, life: (3.8 - 2.0 * prog) * (gold ? .75 : 1), gold, dead: 0, vx: (Math.random() - .5) * 26, vy: (Math.random() - .5) * 18 });
     }
     const bright = f => f.age < .35 ? f.age / .35 : (f.life - f.age < .7 ? Math.max(0, (f.life - f.age) / .7) : 1);
     return {
@@ -26,7 +26,7 @@ Core.register({
       update(dt) {
         t += dt; const prog = Math.min(1, t / C.time);
         spawnT -= dt; if (spawnT <= 0 && flies.filter(f => !f.dead).length < 8) { spawn(); spawnT = (.95 - .5 * prog) * (.85 + Math.random() * .3); } else if (spawnT <= 0) spawnT = .3;
-        for (const f of flies) { f.age += dt; f.x += (f.vx + Math.sin(t * 1.3 + f.ph) * 20) * dt; f.y += (f.vy + Math.cos(t * 1.1 + f.ph) * 16) * dt; f.y = Math.max(100, Math.min(450, f.y)); if (f.dead) f.dead += dt; }
+        for (const f of flies) { f.age += dt; f.x += (f.vx + Math.sin(t * 1.3 + f.ph) * 20) * dt; f.y += (f.vy + Math.cos(t * 1.1 + f.ph) * 16) * dt; f.y = Math.max(135, Math.min(450, f.y)); if (f.dead) f.dead += dt; }
         flies = flies.filter(f => f.age < f.life && !(f.dead > .3));
         for (const p of parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; } parts = parts.filter(p => p.t < .6);
         for (const fl of flights) { fl.t += dt * 1.6; if (fl.t >= 1 && !fl.done) { fl.done = true; got += fl.n; Core.setGoal(Math.min(got, C.goal)); shake = .25; if (got >= C.goal) Core.finish(true, '¡Llenaste el frasco con ' + got + ' luces!'); } }
