@@ -235,7 +235,10 @@ const Core = (function () {
     checkOrient();
     const sp = $('splash');
     if (sp) { let gone = false; const bye = () => { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 600); }; sp.addEventListener('pointerdown', bye); setTimeout(bye, 3000); }
-    document.addEventListener('click', () => { Sound.ensure(); goFull(); }, { once: true });
+    Sound.screen('hub');
+    const unlock = () => { Sound.ensure(); if (Sound.state === 'running') ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.removeEventListener(t, unlock, true)); };
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, unlock, true));
+    document.addEventListener('click', () => goFull(), { once: true });
     $('fsHub').onclick = toggleFull; if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) $('fsHub').classList.add('hidden');
     requestAnimationFrame(loop);
   }

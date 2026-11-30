@@ -2,15 +2,28 @@
 /* Sonido: efectos, ambientes y música suave, todo sintetizado con Web Audio (sin archivos de audio).
    Solo suena tras un toque del usuario y respeta el botón de silencio. */
 const Sound = (function () {
-  let ctx = null, master = null, noise = null, muted = false, paused = false;
+  let an = null, ctx = null, master = null, noise = null, muted = false, paused = false;
   let ambName = null, ambTimer = null, bed = null, musicTimer = null, musicWanted = false, mi = 2, mcount = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   function mkNoise() { const n = ctx.sampleRate * 2, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return b; }
+  /* iPhone: el interruptor de silencio apaga el audio web; reproducir un <audio> casi mudo lo habilita */
+  let silent = null;
+  function unlockIOS() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    if (silent) { silent.play().catch(() => {}); return; }
+    try {
+      const sr = 8000, n = 800, b = new Uint8Array(44 + n * 2), dv = new DataView(b.buffer), w = (o, t) => { for (let i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
+      w(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, n * 2, true);
+      silent = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); silent.loop = true; silent.volume = .02; silent.setAttribute('playsinline', ''); silent.play().catch(() => {});
+    } catch (e) {}
+  }
   function ensure() {
+    unlockIOS();
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return true; }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; return false; }
-    master = ctx.createGain(); master.gain.value = muted ? 0 : 1; master.connect(ctx.destination); noise = mkNoise();
+    master = ctx.createGain(); master.gain.value = muted ? 0 : 1.9;
+    const comp = ctx.createDynamicsCompressor(); an = ctx.createAnalyser(); an.fftSize = 1024; master.connect(comp); comp.connect(an); an.connect(ctx.destination); noise = mkNoise();
     if (musicWanted) startMusic(); if (ambName) startAmb(ambName);
     return true;
   }
@@ -94,14 +107,14 @@ const Sound = (function () {
     musicTimer = setInterval(() => {
       if (muted || paused || !ctx) return; const t = now();
       mi = Math.max(0, Math.min(SCALE.length - 1, mi + [-2, -1, -1, 0, 1, 1, 2][Math.floor(Math.random() * 7)]));
-      osc('triangle', SCALE[mi], SCALE[mi], t, 1.1, .04, .03); if (Math.random() < .35) osc('sine', SCALE[mi] * 2, SCALE[mi] * 2, t + .02, .8, .015, .03);
-      if (mcount++ % 4 === 0) osc('sine', SCALE[0] / 2, SCALE[0] / 2, t, 2.2, .035, .2);
+      osc('triangle', SCALE[mi], SCALE[mi], t, 1.1, .11, .03); if (Math.random() < .35) osc('sine', SCALE[mi] * 2, SCALE[mi] * 2, t + .02, .8, .045, .03);
+      if (mcount++ % 4 === 0) osc('sine', SCALE[0] / 2, SCALE[0] / 2, t, 2.2, .09, .2);
     }, 760);
   }
   function music(on) { musicWanted = !!on; if (!on) { clearInterval(musicTimer); musicTimer = null; } else if (ctx) startMusic(); }
   function screen(id) { music(id === 'hub' || id === 'story' || id === 'reader'); if (id !== 'gameScreen' && id !== 'reader') ambience(null); }
-  function setMuted(m) { muted = m; if (master) master.gain.setTargetAtTime(m ? 0 : 1, ctx.currentTime, .05); if (!m) ensure(); }
-  function pause(p) { paused = p; if (master && !muted) master.gain.setTargetAtTime(p ? 0 : 1, ctx.currentTime, .05); }
+  function setMuted(m) { muted = m; if (master) master.gain.setTargetAtTime(m ? 0 : 1.9, ctx.currentTime, .05); if (!m) ensure(); }
+  function pause(p) { paused = p; if (master && !muted) master.gain.setTargetAtTime(p ? 0 : 1.9, ctx.currentTime, .05); }
 
   /* prueba sin altavoces: renderiza un efecto y devuelve su volumen (RMS) y frecuencia dominante aprox. */
   async function _render(name, sec) {
@@ -112,5 +125,6 @@ const Sound = (function () {
     const d = buf.getChannelData(0); let s = 0, zc = 0; for (let i = 0; i < d.length; i++) { s += d[i] * d[i]; if (i && (d[i - 1] < 0) !== (d[i] < 0)) zc++; }
     return { rms: +Math.sqrt(s / d.length).toFixed(4), approxHz: Math.round(zc / 2 / sec) };
   }
-  return { ensure, cue, ambience, music, screen, setMuted, pause, _render, get ctxOk() { return !!ctx; } };
+  function level() { if (!an) return -1; const d = new Uint8Array(an.fftSize); an.getByteTimeDomainData(d); let m = 0; for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i] - 128)); return m; }
+  return { level, get state() { return ctx ? ctx.state : 'sin-contexto'; }, ensure, cue, ambience, music, screen, setMuted, pause, _render, get ctxOk() { return !!ctx; } };
 })();
