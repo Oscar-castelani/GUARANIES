@@ -132,7 +132,21 @@ const Sound = (function () {
   const THEMES = {
     hub: { ms: () => 760, play(t) { const S = [220, 261.6, 293.7, 329.6, 392, 440, 523.3, 587.3]; mi = Math.max(0, Math.min(7, mi + pick([-2, -1, -1, 0, 1, 1, 2]))); osc('triangle', S[mi], null, t, 1.1, .11, .03); if (P() < .35) osc('sine', S[mi] * 2, null, t + .02, .8, .045, .03); if (mstep % 4 === 0) osc('sine', 110, null, t, 2.2, .09, .2); } },
     yerba: { ms: () => rnd(600, 1100), play(t) { mi = Math.max(0, Math.min(6, mi + pick([-2, -1, 0, 1, 2]))); osc('sine', MAJ[mi], null, t, .9, .13, .09, [5.5, 4]); if (P() < .3) osc('sine', MAJ[mi] * 1.5, null, t + .1, .7, .05, .1, [5.5, 4]); if (mstep % 6 === 0) osc('sine', 130.8, null, t, 3, .08, .3); } },
-    pombero: { ms: () => rnd(1000, 2000), play(t) { mi = Math.max(0, Math.min(6, mi + pick([-3, -1, 0, 1, 3]))); if (P() < .75) osc('triangle', MIN[mi] / 2, null, t, 1.4, .13, .1); if (mstep % 5 === 0) osc('sine', 82.4, null, t, 3.5, .12, .5, [.5, 2]); if (P() < .25) osc('sine', 1760 * R(), null, t + .3, .25, .035, .01); } },
+    pombero: { ms: () => rnd(650, 1300), play(t) {
+      // bajo continuo y disonante (tritono) que se mueve despacio
+      if (mstep % 4 === 0) { osc('sine', 55, 52, t, 4.2, .2, .8, [.35, 3]); osc('triangle', 77.8, 74, t, 4.2, .09, .9, [.3, 2]); }
+      // latido grave
+      if (mstep % 2 === 0) { osc('sine', 62, 38, t, .22, .3, .005); osc('sine', 58, 36, t + .26, .2, .22, .005); }
+      // quejido agudo que baja, con temblor
+      if (P() < .4) osc('sine', rnd(700, 1100), rnd(280, 420), t + rnd(0, .3), rnd(1.4, 2.4), .05, .3, [rnd(4, 7), 22]);
+      // cluster de segunda menor (muy inquietante)
+      if (P() < .3) { const f = pick([220, 247, 330]); osc('triangle', f, null, t, 1.8, .05, .4); osc('triangle', f * 1.0595, null, t, 1.8, .05, .4); }
+      // susurro entre los árboles y silbido lejano
+      if (P() < .25) nz(t, .9, .05, 'bandpass', 2400, 1500, 3);
+      if (mstep % 9 === 5) whistle(t + .3, Math.floor(Math.random() * 3), .06);
+      // golpe seco con chillido corto (sobresalto)
+      if (mstep % 14 === 11) { osc('sawtooth', 1300, 260, t, .5, .05, .01); osc('sine', 48, 30, t, .8, .3, .01); }
+    } },
     yaguarete: { ms: () => 340, play(t) { const k = mstep % 8; if (k === 0 || k === 3 || k === 5) { osc('sine', 90, 45, t, .3, .3, .005); nz(t, .1, .1, 'lowpass', 400, 200, 1); } if (k === 4) { osc('sine', 140, 80, t, .2, .18, .005); } if (k === 7) nz(t, .12, .08, 'bandpass', 1800, 1200, 2); if (mstep % 16 === 0) osc('sawtooth', 98, null, t, 2.4, .05, .4); if (mstep % 16 === 8) osc('triangle', pick(MIN) , null, t, .8, .08, .05); } },
     irupe: { ms: () => rnd(450, 800), play(t) { const f = pick(PENT) * pick([1, 1, 2]); bell(t, f, .09); if (P() < .5) bell(t + .28, f * 1.5, .045); if (mstep % 6 === 0) osc('sine', 196, null, t, 3, .06, .5); } }
   };
