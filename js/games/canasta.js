@@ -1,7 +1,7 @@
 'use strict';
 /* Juego 3 — Llená la canasta. Arrastrar (Pointer Events: mouse y táctil). Correctos: maíz, mandioca, zapallo. */
 Core.register({
-  ambience: 'day', focus: 0.75, id: 'canasta', title: 'Llená la canasta', blurb: 'Arrastrá solo maíz, mandioca y zapallo.', time: CONFIG.canasta.time, goal: CONFIG.canasta.goal, goalLabel: 'En la canasta',
+  ambience: 'orchard', focus: 0.75, id: 'canasta', title: 'Llená la canasta', blurb: 'Arrastrá solo maíz, mandioca y zapallo.', time: CONFIG.canasta.time, goal: CONFIG.canasta.goal, goalLabel: 'En la canasta',
   how: 'Arrastrá a la canasta solo el maíz, la mandioca y el zapallo. Las otras frutas son distractores de este juego: ¡no las pongas! Llená ' + CONFIG.canasta.goal + '.',
   thumb(c, w, h) { Art.thumbs.canasta(c, w, h); },
   make() {
@@ -31,7 +31,7 @@ Core.register({
       up(x, y, cancel) {
         if (!drag) return; const it = drag.it; drag = null; if (it.state !== 'drag') return;
         if (!cancel && inZone(it.x, it.y)) {
-          if (Art.FOOD_OK.includes(it.kind)) { it.state = 'in'; it.st = 0; it.fx = it.x; it.fy = it.y; got++; Core.addScore(C.pointsEach); Core.setGoal(got); Core.float(ZONE.x, ZONE.y - 60, '+' + C.pointsEach, '#ffe27a'); Core.sfx('plop'); Core.sfx('chime'); if (got >= C.goal) Core.finish(true, '¡Llenaste la canasta con ' + got + ' alimentos!'); }
+          if (Art.FOOD_OK.includes(it.kind)) { it.state = 'in'; it.st = 0; it.fx = it.x; it.fy = it.y; got++; Core.addScore(C.pointsEach); Core.setGoal(got); Core.float(ZONE.x, ZONE.y - 60, '+' + C.pointsEach, '#ffe27a'); Core.sfx('plop', Math.min(7, got - 1)); if (got >= C.goal) Core.finish(true, '¡Llenaste la canasta con ' + got + ' alimentos!'); }
           else { it.state = 'bounce'; it.st = 0; it.fx = it.x; it.fy = it.y; Core.float(ZONE.x, ZONE.y - 60, 'Ese no', '#ffb0a0'); Core.sfx('wrong'); }
         } else { it.state = 'idle'; it.age = 0; it.x = Math.max(FIELD.x0 - 10, Math.min(FIELD.x1 + 10, it.x)); it.y = Math.max(50, Math.min(FIELD.y1 + 60, it.y)); }
       },

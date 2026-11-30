@@ -133,3 +133,13 @@ body.hudov #hud{position:absolute;left:0;right:0;top:0;z-index:20;background:lin
 #reader{touch-action:pan-y}
 #rfs{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:5;background:#000a;padding:8px 12px}
 .pg-text{padding-left:64px}
+
+/* pantalla de entrada: aviso de girar (solo en vertical) + portada del grupo debajo */
+#splash{flex-direction:column;justify-content:flex-start;background:linear-gradient(#0e2616,#173d24 40%,#5a3320 40%)}
+#splash{display:flex}
+.sp-msg{display:none;flex:none;text-align:center;padding:max(18px,env(safe-area-inset-top)) 18px 14px;color:#fff;background:#0e2616}
+.sp-msg p{margin:8px 0 0;font:700 clamp(17px,5.4vw,26px)/1.2 Georgia,serif;letter-spacing:.5px;text-shadow:0 2px 0 #0007}
+.sp-msg .phone{animation:rot 2.4s ease-in-out infinite}
+@media (orientation:portrait) and (max-width:700px){.sp-msg{display:block}#splash img{flex:1;min-height:0;height:auto;width:100%}}
+@media (orientation:landscape){#splash img{flex:1;min-height:0}}
+@media (orientation:portrait) and (max-width:700px){#splash{background:#0e2616}.sp-msg{padding-bottom:22px}#splash img{object-fit:contain;object-position:50% 30%}}

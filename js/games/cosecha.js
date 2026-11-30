@@ -1,7 +1,7 @@
 'use strict';
 /* Juego 4 — Cosecha rápida. Tocar/clic cultivos antes de que desaparezcan. Ritmo suave y accesible. */
 Core.register({
-  ambience: 'farm', focus: 0.5, id: 'cosecha', title: 'Cosecha rápida', blurb: 'Recogé los cultivos antes de que se escondan.', time: CONFIG.cosecha.time, goal: CONFIG.cosecha.goal, goalLabel: 'Cosechas',
+  ambience: 'field', focus: 0.5, id: 'cosecha', title: 'Cosecha rápida', blurb: 'Recogé los cultivos antes de que se escondan.', time: CONFIG.cosecha.time, goal: CONFIG.cosecha.goal, goalLabel: 'Cosechas',
   how: 'En la chacra van apareciendo maíz, mandioca y zapallo. Tocalos para cosecharlos antes de que se escondan. Juntá ' + CONFIG.cosecha.goal + '. Cada vez va más rápido y salen más topos: ¡no los toques! Si tocás un topo perdés 5 puntos.',
   thumb(c, w, h) { Art.thumbs.cosecha(c, w, h); },
   make() {
@@ -22,7 +22,7 @@ Core.register({
         let best = null, bd = 1e9;
         for (const cr of crops) { if (cr.state !== 'grow') continue; const cy = cr.sp.y - 40 * cr.sp.s, d = Math.hypot(x - cr.sp.x, (y - cy) * .8); if (d < 64 * cr.sp.s + 14 && d < bd) { best = cr; bd = d; } }
         if (!best) return;
-        best.state = 'fly'; best.ft = 0; best.sp.crop = null; got++; Core.addScore(C.pointsEach); Core.setGoal(got); Core.sfx('pick');
+        best.state = 'fly'; best.ft = 0; best.sp.crop = null; got++; Core.addScore(C.pointsEach); Core.setGoal(got); Core.sfx('crunch_' + best.kind);
         Core.float(best.sp.x, best.sp.y - 100 * best.sp.s, '+' + C.pointsEach, '#ffe27a');
         for (let i = 0; i < 10; i++) parts.push({ x: best.sp.x, y: best.sp.y - 8, vx: (Math.random() - .5) * 200, vy: -50 - Math.random() * 130, t: 0, c: ['#7a5230', '#9a6a3a', '#5a3a1e'][i % 3] });
         if (got >= C.goal) Core.finish(true, '¡Cosechaste ' + got + ' cultivos!');

@@ -1,7 +1,7 @@
 'use strict';
 /* Juego 1 — Arco y flecha. Flechas infinitas; solo hay pausa entre disparos (cadencia). */
 Core.register({
-  ambience: 'day', focus: 0.85, id: 'arco', title: 'Arco y flecha', blurb: 'Apuntá y alcanzá a los animales.', time: CONFIG.arco.time, goal: CONFIG.arco.goal, goalLabel: 'Animales',
+  ambience: 'savanna', focus: 0.85, id: 'arco', title: 'Arco y flecha', blurb: 'Apuntá y alcanzá a los animales.', time: CONFIG.arco.time, goal: CONFIG.arco.goal, goalLabel: 'Animales',
   how: 'Mové el mouse (o tocá) para apuntar y disparar. Alcanzá ' + CONFIG.arco.goal + ' animales. ¡Cada acierto acelera el juego! Las flechas son ilimitadas: solo hay una breve pausa entre tiros.',
   thumb(c, w, h) { Art.thumbs.arco(c, w, h); },
   make() {
@@ -56,7 +56,7 @@ Core.register({
               const spec = Art.ANIMALS[a.kind], cx = a.x, cy = a.y - a.sz.h * a.sc * .5, rx = a.sz.w * a.sc * spec.hit[0] + 8, ry = a.sz.h * a.sc * spec.hit[1] * .85 + 8;
               if (((tx - cx) / rx) ** 2 + ((ty - cy) / ry) ** 2 < 1) {
                 a.dead = .001; ar.stuck = 99; ar.gone = true; hits++; const pts = C.points[a.kind];
-                Core.addScore(pts); Core.setGoal(hits); Core.float(cx, cy - 40, '+' + pts, '#ffe27a'); Core.sfx('hit'); puff(cx, cy, 16);
+                Core.addScore(pts); Core.setGoal(hits); Core.float(cx, cy - 40, '+' + pts, '#ffe27a'); Core.sfx('hit'); Core.sfx('hit_' + a.kind); puff(cx, cy, 16);
                 if (hits >= C.goal) Core.finish(true, '¡Alcanzaste ' + hits + ' animales!');
                 break;
               }

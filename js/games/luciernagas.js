@@ -19,7 +19,7 @@ Core.register({
         for (const f of flies) { if (f.dead) continue; const d = Math.hypot(x - f.x, y - f.y); if (bright(f) > .25 && d < 54 && d < bd) { best = f; bd = d; } }
         if (!best) return;
         best.dead = .001; const pts = best.gold ? 30 : 10, n = best.gold ? 3 : 1;
-        Core.addScore(pts); Core.float(best.x, best.y - 24, '+' + pts, best.gold ? '#ffd86a' : '#e8ff9a'); Core.sfx('sparkle');
+        Core.addScore(pts); Core.float(best.x, best.y - 24, '+' + pts, best.gold ? '#ffd86a' : '#e8ff9a'); Core.sfx('sparkle', Math.floor(got / 6));
         flights.push({ x: best.x, y: best.y, t: 0, gold: best.gold, n });
         for (let i = 0; i < 10; i++) parts.push({ x: best.x, y: best.y, vx: (Math.random() - .5) * 200, vy: (Math.random() - .5) * 200, t: 0, gold: best.gold });
       },

@@ -13,7 +13,7 @@ const Core = (function () {
 
   /* ---------- audio (ver js/sound.js) ---------- */
   function ensureAudio() { Sound.ensure(); }
-  function sfx(n) { Sound.cue(n); }
+  function sfx(n, arg) { Sound.cue(n, arg); }
   function setMuted(m) {
     muted = m;
     try { localStorage.setItem('ag_muted', m ? '1' : '0'); } catch (e) {}
@@ -34,7 +34,7 @@ const Core = (function () {
 
   /* ---------- flujo ---------- */
   const SCREENS = ['hub', 'menu', 'videos', 'story', 'reader', 'gameScreen'];
-  function go(id) { SCREENS.forEach(s => $(s).classList.toggle('hidden', s !== id)); }
+  function go(id) { SCREENS.forEach(s => $(s).classList.toggle('hidden', s !== id)); Sound.screen(id); }
   function showSection(id) {
     state = 'menu'; inst = null; cur = null; checkOrient();
     if (endTimer) clearTimeout(endTimer);
@@ -42,7 +42,7 @@ const Core = (function () {
   }
   function showMenu() { showSection('menu'); }   // menú de juegos
   function openGame(id) {
-    ensureAudio(); goFull(); rotSkipped = false;
+    ensureAudio(); goFull(); rotSkipped = false; Sound.music(null);
     cur = games[id]; score = 0; floats = [];
     if (endTimer) clearTimeout(endTimer);
     go('gameScreen');
@@ -57,7 +57,7 @@ const Core = (function () {
     ensureAudio(); hideOverlay();
     score = 0; floats = []; timeLeft = cur.time; $('scoreVal').textContent = '0'; setGoal(0, goalMax);
     inst.reset(); if (inst.start) inst.start();
-    state = 'play'; Sound.ambience(cur.ambience);
+    state = 'play'; Sound.music(null); Sound.ambience(cur.ambience);
   }
   function retry() { state = 'intro'; startPlay(); }
   function finish(win, text, opts) {
@@ -234,7 +234,7 @@ const Core = (function () {
     $('rotSkip').onclick = () => { rotSkipped = true; checkOrient(); };
     checkOrient();
     const sp = $('splash');
-    if (sp) { let gone = false; const bye = () => { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 600); }; sp.addEventListener('pointerdown', bye); setTimeout(bye, 3000); }
+    if (sp) { let gone = false; const bye = () => { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 600); }; sp.addEventListener('pointerdown', bye); setTimeout(bye, (window.innerHeight > window.innerWidth && Math.min(window.innerWidth, window.innerHeight) < 700) ? 4800 : 3000); }
     Sound.screen('hub');
     const unlock = () => { Sound.ensure(); if (Sound.state === 'running') ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.removeEventListener(t, unlock, true)); };
     ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, unlock, true));

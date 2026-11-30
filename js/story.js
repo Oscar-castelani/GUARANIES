@@ -41,7 +41,7 @@ const Story = (function () {
     obs.observe($('story'), { attributes: true, attributeFilter: ['class'] });
   }
 
-  function open(si) { cur = si; idx = 0; Sound.ensure(); Core.goFull(); Core.go('reader'); show(); }
+  function open(si) { cur = si; idx = 0; Sound.ensure(); Sound.music(STORIES[si].id); Core.goFull(); Core.go('reader'); show(); }
   function close() { cueT.forEach(clearTimeout); cueT = []; Core.showSection('story'); }
   function show() {
     const st = STORIES[cur], pg = st.pages[idx], last = idx === st.pages.length - 1;
