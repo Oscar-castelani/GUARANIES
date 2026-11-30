@@ -58,7 +58,7 @@ const Core = (function () {
   function float(x, y, text, color) { floats.push({ x, y, text, color: color || '#fff', t: 0 }); }
 
   /* ---------- flujo ---------- */
-  const SCREENS = ['hub', 'menu', 'videos', 'resources', 'gameScreen'];
+  const SCREENS = ['hub', 'menu', 'videos', 'gameScreen'];
   function go(id) { SCREENS.forEach(s => $(s).classList.toggle('hidden', s !== id)); }
   function showSection(id) {
     state = 'menu'; inst = null; cur = null; checkOrient();

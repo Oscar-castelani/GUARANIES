@@ -17,7 +17,7 @@ for(const [name,w0,h0] of sizes){ for(const land of [false,true]){
   if(notice)F(tag,'rotate notice shown on the cover/menu (must only show inside a game)');
   if(notice){const r=await p.evaluate(()=>{const e=document.querySelector('.rot-box').getBoundingClientRect();return [e.left,e.top,e.right,e.bottom]});if(r[0]<0||r[2]>w||r[1]<0||r[3]>h)F(tag,'rotate box overflows '+r);
     await p.evaluate(()=>document.getElementById('rotSkip').click());}
-  for(const sec of ['hub','videos','resources']){ await p.evaluate(id=>Core.showSection(id),sec); await p.waitForTimeout(80);
+  for(const sec of ['hub','videos','menu']){ await p.evaluate(id=>Core.showSection(id),sec); await p.waitForTimeout(80);
     const q=await p.evaluate(id=>{const m=document.getElementById(id);const r=[...m.querySelectorAll('.card,.links a,.backs')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect());return {sh:m.scrollHeight,ch:m.clientHeight,out:r.filter(b=>b.right>innerWidth+1||b.bottom>innerHeight+1||b.left<-1).length}},sec);
     if(q.sh>q.ch+1)F(tag,sec.toUpperCase()+' scrolls ('+q.sh+'>'+q.ch+')'); if(q.out)F(tag,sec+': '+q.out+' elements outside viewport'); }
   await p.evaluate(()=>document.getElementById('hubGames').click());await p.waitForTimeout(200);

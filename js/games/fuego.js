@@ -4,7 +4,7 @@
 Core.register({
   focus: 0.6, id: 'fuego', title: 'Apagá el fuego', blurb: 'Cuidá las casas del incendio con tu balde.', time: CONFIG.fuego.time, goal: CONFIG.fuego.housesToWin, goalLabel: 'Casas a salvo',
   how: 'Pequeños fuegos amenazan las casas. Mové el balde, tocá donde hay llamas y apagalas. El agua no se acaba, pero hay una pausa entre cada descarga. ¡Mantené a salvo al menos ' + CONFIG.fuego.housesToWin + ' de 4 casas!',
-  thumb(c, w, h) { c.drawImage(Art.villageBG(), 0, 150, 960, 390, 0, 0, w, h); Art.blit(c, Art.house(false), w * .3, h * .86, 1.05, false, 1, 0, .5, .93); Art.blit(c, Art.house(false), w * .74, h * .8, .85, false, 1, 0, .5, .93); Art.flame(c, w * .5, h * .9, 1.1, 1, 0); Art.blit(c, Art.bucket(), w * .62, h * .5, 1.1, false, 1, .5); },
+  thumb(c, w, h) { Art.thumbs.fuego(c, w, h); },
   make() {
     const C = CONFIG.fuego, HOUSES = [{ x: 175, y: 330 }, { x: 430, y: 400 }, { x: 700, y: 322 }, { x: 850, y: 410 }];
     let houses, fires, drops, splashes, puffs, cd, putout, bucket, ptr, pour, nextFire, t, bg;

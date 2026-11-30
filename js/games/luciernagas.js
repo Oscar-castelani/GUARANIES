@@ -3,7 +3,7 @@
 Core.register({
   focus: 0.5, id: 'luciernagas', title: 'Luciérnagas en la noche', blurb: 'Tocá las luces antes de que se apaguen.', time: CONFIG.luciernagas.time, goal: CONFIG.luciernagas.goal, goalLabel: 'Luces',
   how: 'Es de noche en la selva. Tocá las luciérnagas cuando brillan, antes de que se apaguen, y llená el frasco con ' + CONFIG.luciernagas.goal + ' luces. Las doradas valen más y brillan menos tiempo.',
-  thumb(c, w, h) { c.drawImage(Art.nightBG(), 0, 60, 960, 440, 0, 0, w, h); [[.25, .35], [.5, .55], [.72, .3], [.82, .62], [.38, .72]].forEach((p, i) => Art.drawFirefly(c, p[0] * w, p[1] * h, 1.6, 1, i === 3)); },
+  thumb(c, w, h) { Art.thumbs.luciernagas(c, w, h); },
   make() {
     const C = CONFIG.luciernagas, JAR = { x: 860, y: 420 };
     let flies, parts, flights, got, spawnT, t, bg, shake;

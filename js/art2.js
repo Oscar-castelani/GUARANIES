@@ -293,9 +293,14 @@
       for (let i = 0; i < 130; i++) leaf(x, r() * W, r() * H, 30 + r() * 44, 8 + r() * 8, r() * 6.28, ['#2f8a40', '#3f9a4a', '#256a36', '#4aa850', '#357a3c'][Math.floor(r() * 5)]);
       for (let i = 0; i < 14; i++) frond(x, r() * W, r() * H, 60 + r() * 60, r() * 6.28, (r() - .5) * .8, ['#2f7a3a', '#3b8c44'][i % 2]);
       // elegir tucanes
-      const cand = perches.filter(p => p.x > 70 && p.x < 890 && p.y > 120 && p.y < 440);
+      const cand = perches.filter(p => p.x > 70 && p.x < 890 && p.y > 145 && p.y < 450);
       for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
-      for (const p of cand) { if (tucs.length >= (o.count != null ? o.count : CONFIG.tucanes.count)) break; if (tucs.every(q => Math.hypot(q.x - p.x, q.y - p.y) > 170)) tucs.push({ x: p.x, y: p.y, s: (o.sMin || .56) + r() * (o.sRange || .16), flip: r() < .5, hard: tucs.length }); }
+      const want = o.count != null ? o.count : CONFIG.tucanes.count;
+      // siempre se colocan TODOS los tucanes (si no hay lugar con la distancia ideal, se acorta la distancia mínima)
+      for (const dmin of [170, 140, 110, 85, 60, 0]) {
+        for (const p of cand) { if (tucs.length >= want) break; if (tucs.every(q => Math.hypot(q.x - p.x, q.y - p.y) > dmin)) tucs.push({ x: p.x, y: p.y, s: (o.sMin || .56) + r() * (o.sRange || .16), flip: r() < .5, hard: tucs.length }); }
+        if (tucs.length >= want) break;
+      }
       // señuelos
       const decoyTypes = ['loro', 'guacamayo', 'tangara', 'tordo', 'heli', 'flor', 'fruto'], dcs = [];
       for (const p of cand.slice().reverse()) { if (dcs.length >= (o.decoys != null ? o.decoys : CONFIG.tucanes.decoys)) break; if (tucs.every(q => Math.hypot(q.x - p.x, q.y - p.y) > 120) && dcs.every(q => Math.hypot(q.x - p.x, q.y - p.y) > 70)) dcs.push({ x: p.x, y: p.y, t: decoyTypes[dcs.length % decoyTypes.length], s: .6 + r() * .35, flip: r() < .5 }); }

@@ -3,24 +3,12 @@
 Core.register({
   focus: 0.75, id: 'canasta', title: 'Llená la canasta', blurb: 'Arrastrá solo maíz, mandioca y zapallo.', time: CONFIG.canasta.time, goal: CONFIG.canasta.goal, goalLabel: 'En la canasta',
   how: 'Arrastrá a la canasta solo el maíz, la mandioca y el zapallo. Las otras frutas son distractores de este juego: ¡no las pongas! Llená ' + CONFIG.canasta.goal + '.',
-  thumb(c, w, h) { c.fillStyle = Art.lg(c, 0, 0, 0, h, [[0, '#b9dc9a'], [1, '#7a9a4a']]); c.fillRect(0, 0, w, h); Art.blit(c, Art.basketBack(), w * .5, h * .74, 1, false); Art.blit(c, Art.food('maiz'), w * .44, h * .62, 1.1, false, 1, -.2); Art.blit(c, Art.food('zapallo'), w * .56, h * .6, 1, false); Art.blit(c, Art.basketFront(), w * .5, h * .94, 1, false, 1, 0, .5, 1); Art.blit(c, Art.food('mandarina'), w * .14, h * .3, 1, false); Art.blit(c, Art.food('manzana'), w * .86, h * .3, 1, false); Art.blit(c, Art.food('mandioca'), w * .8, h * .66, .9, false, 1, .3); },
+  thumb(c, w, h) { Art.thumbs.canasta(c, w, h); },
   make() {
     const C = CONFIG.canasta, BASKET = { x: 480, y: 440 }, ZONE = { x: 480, y: 410, rx: 128, ry: 80 };
     const FIELD = { x0: 70, x1: 890, y0: 112, y1: 315 };
     let items, drag, got, parts, bgc, t, shakes;
-    function bg() {
-      return Art.cache('canastaBG', () => Art.mk(960, 540, x => {
-        const r = Art.rng(12);
-        x.fillStyle = Art.lg(x, 0, 0, 0, 540, [[0, '#6fa24a'], [.55, '#a4b86a'], [1, '#8a6a3c']]); x.fillRect(0, 0, 960, 540);
-        for (let i = 0; i < 110; i++) Art.tuft(x, r() * 960, 20 + r() * 520, 10 + r() * 14, ['#5a9a3a', '#7ab648', '#4a8a30'][i % 3], r);
-        // esterilla tejida
-        x.save(); x.translate(480, 215); x.fillStyle = 'rgba(0,0,0,.16)'; x.beginPath(); x.ellipse(6, 12, 430, 150, 0, 0, 7); x.fill();
-        x.fillStyle = Art.lg(x, 0, -150, 0, 150, [[0, '#e0c280'], [1, '#c4a05a']]); x.beginPath(); x.ellipse(0, 0, 424, 142, 0, 0, 7); x.fill();
-        x.save(); x.clip(); x.strokeStyle = 'rgba(120,80,30,.3)'; x.lineWidth = 2; for (let i = -60; i < 60; i++) { x.beginPath(); x.moveTo(i * 14, -150); x.lineTo(i * 14 + 60, 150); x.stroke(); x.beginPath(); x.moveTo(i * 14 + 60, -150); x.lineTo(i * 14, 150); x.stroke(); } x.restore();
-        x.strokeStyle = '#8a5a2a'; x.lineWidth = 6; x.beginPath(); x.ellipse(0, 0, 424, 142, 0, 0, 7); x.stroke(); x.restore();
-        for (let i = 0; i < 6; i++) Art.frond(x, i < 3 ? -10 : 970, 80 + (i % 3) * 170, 130, i < 3 ? -.2 + (i % 3) * .2 : Math.PI + .2 - (i % 3) * .2, i < 3 ? .2 : -.2, '#2f7a3a');
-      }));
-    }
+    function bg() { return Art.canastaBG(); }
     function place() {
       for (let n = 0; n < 40; n++) {
         const x = FIELD.x0 + Math.random() * (FIELD.x1 - FIELD.x0), y = FIELD.y0 + Math.random() * (FIELD.y1 - FIELD.y0);
