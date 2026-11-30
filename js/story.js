@@ -2,7 +2,20 @@
 /* Lector de cuentos: lista de cuentos (con carátula) y páginas con flechas a los costados. */
 const Story = (function () {
   const $ = id => document.getElementById(id);
-  let cur = null, idx = 0; const cache = new Map();
+  let cur = null, idx = 0, cueT = []; const cache = new Map();
+  const AMB = { forest: 'day', dawn: 'day', night: 'night', village: 'farm', river: 'river' };
+  /* sonidos por página (índice 0 = carátula): silbidos del Pombero, gruñidos del yaguareté, agua del río, magia, etc. */
+  const CUES = {
+    yerba: { 1: ['sparkle'], 2: ['magic'], 4: ['growl'], 5: ['shoot'], 7: ['magic'], 8: ['chime'], 9: ['sparkle'] },
+    pombero: { 0: ['whistle'], 1: ['whistle', 'owl'], 2: ['owl'], 3: ['chirp'], 4: ['chime'], 5: ['growl', 'whistle'], 6: ['whistle'], 7: ['whistle'] },
+    yaguarete: { 0: ['growl'], 1: ['growl'], 3: ['magic'], 4: ['magic'], 5: ['growl'], 6: ['magic'], 7: ['growl'] },
+    irupe: { 0: ['sparkle'], 3: ['splash'], 4: ['splash', 'magic'], 5: ['magic'], 6: ['magic'], 7: ['sparkle'] }
+  };
+  function fit() {   // achica la letra hasta que el recuadro del texto se vea COMPLETO
+    const box = $('rtext'), maxH = window.innerHeight * .46; let k = 1;
+    box.style.setProperty('--k', 1);
+    while (box.offsetHeight > maxH && k > .45) { k -= .05; box.style.setProperty('--k', k.toFixed(2)); }
+  }
 
   function pageCanvas(si, pi) {
     const key = si + ':' + pi;
@@ -28,8 +41,8 @@ const Story = (function () {
     obs.observe($('story'), { attributes: true, attributeFilter: ['class'] });
   }
 
-  function open(si) { cur = si; idx = 0; Core.go('reader'); show(); }
-  function close() { Core.showSection('story'); }
+  function open(si) { cur = si; idx = 0; Sound.ensure(); Core.goFull(); Core.go('reader'); show(); }
+  function close() { cueT.forEach(clearTimeout); cueT = []; Core.showSection('story'); }
   function show() {
     const st = STORIES[cur], pg = st.pages[idx], last = idx === st.pages.length - 1;
     const c = $('rc'), src = pageCanvas(cur, idx);
@@ -42,12 +55,18 @@ const Story = (function () {
     $('rnote').textContent = pg.note || '';
     $('rpage').textContent = (idx + 1) + ' / ' + st.pages.length;
     $('rprev').disabled = idx === 0; $('rnext').classList.toggle('hidden', last); $('rend').classList.toggle('hidden', !last);
+    fit();
+    cueT.forEach(clearTimeout); cueT = [];
+    Sound.ambience(AMB[pg.bg]);
+    ((CUES[st.id] || {})[idx] || []).forEach((n, i) => cueT.push(setTimeout(() => Sound.cue(n), 450 + i * 1700)));
     setTimeout(() => { if (idx + 1 < st.pages.length) pageCanvas(cur, idx + 1); }, 50);   // precarga la siguiente
   }
   const go = d => { const n = idx + d; if (!cur && cur !== 0) return; if (n < 0 || n >= STORIES[cur].pages.length) return; idx = n; show(); };
 
   function init() {
     buildCards();
+    $('rfs').onclick = Core.toggleFull; if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) $('rfs').classList.add('hidden');
+    window.addEventListener('resize', () => { if (!$('reader').classList.contains('hidden')) fit(); });
     $('rprev').onclick = () => go(-1); $('rnext').onclick = () => go(1); $('rclose').onclick = close; $('rend').onclick = close;
     document.addEventListener('keydown', e => { if ($('reader').classList.contains('hidden')) return; if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'Escape') close(); });
     let x0 = null; const r = $('reader');

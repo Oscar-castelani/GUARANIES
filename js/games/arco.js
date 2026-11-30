@@ -1,7 +1,7 @@
 'use strict';
 /* Juego 1 — Arco y flecha. Flechas infinitas; solo hay pausa entre disparos (cadencia). */
 Core.register({
-  focus: 0.85, id: 'arco', title: 'Arco y flecha', blurb: 'Apuntá y alcanzá a los animales.', time: CONFIG.arco.time, goal: CONFIG.arco.goal, goalLabel: 'Animales',
+  ambience: 'day', focus: 0.85, id: 'arco', title: 'Arco y flecha', blurb: 'Apuntá y alcanzá a los animales.', time: CONFIG.arco.time, goal: CONFIG.arco.goal, goalLabel: 'Animales',
   how: 'Mové el mouse (o tocá) para apuntar y disparar. Alcanzá ' + CONFIG.arco.goal + ' animales. ¡Cada acierto acelera el juego! Las flechas son ilimitadas: solo hay una breve pausa entre tiros.',
   thumb(c, w, h) { Art.thumbs.arco(c, w, h); },
   make() {

@@ -1,7 +1,7 @@
 'use strict';
 /* Juego 2 — Encontrá los tucanes (objetos ocultos). La escena se regenera en cada partida. */
 Core.register({
-  focus: 0.5, id: 'tucanes', title: 'Encontrá los tucanes', blurb: 'Buscalos entre las ramas y las hojas.', time: CONFIG.tucanes.time, goal: CONFIG.tucanes.count, goalLabel: 'Tucanes',
+  ambience: 'jungle', focus: 0.5, id: 'tucanes', title: 'Encontrá los tucanes', blurb: 'Buscalos entre las ramas y las hojas.', time: CONFIG.tucanes.time, goal: CONFIG.tucanes.count, goalLabel: 'Tucanes',
   how: 'Hay ' + CONFIG.tucanes.count + ' tucanes escondidos en la selva. Tocá cada uno cuando lo encuentres. ¡Cuidado con otras aves y flores parecidas!',
   thumb(c, w, h) { Art.thumbs.tucanes(c, w, h); },
   make() {
@@ -13,7 +13,7 @@ Core.register({
         for (const s of scene.spots) {
           if (s.found) continue;
           if (Math.hypot(x - s.x, y - s.y) <= s.r) {
-            s.found = true; idle = 0; found++; Core.addScore(CONFIG.tucanes.pointsEach); Core.setGoal(found); Core.sfx('hit');
+            s.found = true; idle = 0; found++; Core.addScore(CONFIG.tucanes.pointsEach); Core.setGoal(found); Core.sfx('tucan');
             Core.float(s.x, s.y - 30, '+' + CONFIG.tucanes.pointsEach, '#ffe27a');
             if (found >= CONFIG.tucanes.count) Core.finish(true, '¡Encontraste los ' + found + ' tucanes!', { next: true });
             return;

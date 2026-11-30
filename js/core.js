@@ -6,39 +6,14 @@ const Core = (function () {
   let canvas, ctx, k = 1, ambCtx, frameN = 0;
   let cur = null, inst = null, state = 'menu'; // menu | intro | play | ending | end | pause
   let score = 0, timeLeft = 0, goalMax = 0, goalVal = 0;
-  let muted = false, aCtx = null, last = 0, floats = [], endTimer = null;
+  let muted = false, last = 0, floats = [], endTimer = null;
   const $ = id => document.getElementById(id);
 
   function register(def) { games[def.id] = def; order.push(def.id); }
 
-  /* ---------- audio ---------- */
-  function ensureAudio() {
-    if (aCtx || muted) return;
-    try { aCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { aCtx = null; }
-    if (aCtx && aCtx.state === 'suspended') aCtx.resume();
-  }
-  function tone(f, d, type, vol, slide, delay) {
-    if (muted || !aCtx) return;
-    try {
-      const t = aCtx.currentTime + (delay || 0), o = aCtx.createOscillator(), g = aCtx.createGain();
-      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
-      if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f * slide), t + d);
-      g.gain.setValueAtTime(vol || .12, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
-      o.connect(g); g.connect(aCtx.destination); o.start(t); o.stop(t + d + .02);
-    } catch (e) {}
-  }
-  const SFX = {
-    shoot: () => tone(520, .18, 'triangle', .1, .35),
-    hit: () => { tone(660, .12, 'triangle', .13); tone(990, .16, 'triangle', .11, 1, .08); },
-    miss: () => tone(180, .16, 'sine', .08, .6),
-    wrong: () => tone(200, .22, 'square', .06, .6),
-    pick: () => tone(740, .08, 'sine', .08),
-    splash: () => tone(900, .3, 'sawtooth', .035, .25),
-    hiss: () => tone(1800, .35, 'sawtooth', .02, .5),
-    win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .22, 'triangle', .12, 1, i * .11)),
-    lose: () => [392, 330, 262].forEach((f, i) => tone(f, .26, 'triangle', .1, 1, i * .15))
-  };
-  function sfx(n) { if (SFX[n]) SFX[n](); }
+  /* ---------- audio (ver js/sound.js) ---------- */
+  function ensureAudio() { Sound.ensure(); }
+  function sfx(n) { Sound.cue(n); }
   function setMuted(m) {
     muted = m;
     try { localStorage.setItem('ag_muted', m ? '1' : '0'); } catch (e) {}
@@ -46,7 +21,7 @@ const Core = (function () {
     $('muteBtn').setAttribute('aria-pressed', m);
     $('muteHub').textContent = 'Sonido: ' + (m ? 'no' : 'sí');
     $('muteHub').setAttribute('aria-pressed', m);
-    if (!m) ensureAudio();
+    Sound.setMuted(m);
   }
 
   /* ---------- HUD / puntaje ---------- */
@@ -82,12 +57,12 @@ const Core = (function () {
     ensureAudio(); hideOverlay();
     score = 0; floats = []; timeLeft = cur.time; $('scoreVal').textContent = '0'; setGoal(0, goalMax);
     inst.reset(); if (inst.start) inst.start();
-    state = 'play';
+    state = 'play'; Sound.ambience(cur.ambience);
   }
   function retry() { state = 'intro'; startPlay(); }
   function finish(win, text, opts) {
     if (state !== 'play') return;
-    state = 'ending'; sfx(win ? 'win' : 'lose');
+    state = 'ending'; Sound.ambience(null); sfx(win ? 'win' : 'lose');
     endTimer = setTimeout(() => {
       if (state !== 'ending') return;
       state = 'end';
@@ -191,8 +166,8 @@ const Core = (function () {
   let rotSkipped = false;
   function pauseGame() {
     if (state !== 'play') return;
-    state = 'pause';
-    showOverlay({ title: 'Pausa', text: 'El juego quedó en pausa.', edu: '', b1: 'Continuar', f1: () => { hideOverlay(); state = 'play'; }, b2: 'Menú', f2: showMenu, thumb: false });
+    state = 'pause'; Sound.ambience(null);
+    showOverlay({ title: 'Pausa', text: 'El juego quedó en pausa.', edu: '', b1: 'Continuar', f1: () => { hideOverlay(); state = 'play'; Sound.ambience(cur && cur.ambience); }, b2: 'Menú', f2: showMenu, thumb: false });
   }
   function checkOrient() {
     const portrait = window.innerHeight > window.innerWidth, phone = Math.min(window.innerWidth, window.innerHeight) < 700;
@@ -260,11 +235,13 @@ const Core = (function () {
     checkOrient();
     const sp = $('splash');
     if (sp) { let gone = false; const bye = () => { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 600); }; sp.addEventListener('pointerdown', bye); setTimeout(bye, 3000); }
+    document.addEventListener('click', () => { Sound.ensure(); goFull(); }, { once: true });
+    $('fsHub').onclick = toggleFull; if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) $('fsHub').classList.add('hidden');
     requestAnimationFrame(loop);
   }
 
   return {
-    W, H, view, drawBg, go, showSection, showMenu, get inst() { return inst; }, register, init, addScore, setGoal, float, finish, sfx,
+    W, H, view, drawBg, go, showSection, showMenu, goFull, toggleFull, get inst() { return inst; }, register, init, addScore, setGoal, float, finish, sfx,
     get score() { return score; }, get state() { return state; },
     get timeLeft() { return timeLeft; }, get timeTotal() { return cur ? cur.time : 0; }
   };

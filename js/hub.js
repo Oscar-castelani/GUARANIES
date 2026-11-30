@@ -52,9 +52,9 @@ const Hub = (function () {
     const i = document.createElement('iframe');
     i.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1';
     i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.title = v.title; i.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.appendChild(i); $('vopen').href = watchUrl(v); $('vmodal').classList.remove('hidden');
+    f.appendChild(i); $('vopen').href = watchUrl(v); $('vmodal').classList.remove('hidden'); Sound.pause(true);
   }
-  function closeVideo() { $('vmodal').classList.add('hidden'); $('vframe').innerHTML = ''; }
+  function closeVideo() { $('vmodal').classList.add('hidden'); $('vframe').innerHTML = ''; Sound.pause(false); }
   function buildVideos() {
     const box = $('videoCards'); box.style.setProperty('--n', VIDEOS.length);
     VIDEOS.forEach(v => {

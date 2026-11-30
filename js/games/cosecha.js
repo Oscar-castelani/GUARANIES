@@ -1,7 +1,7 @@
 'use strict';
 /* Juego 4 — Cosecha rápida. Tocar/clic cultivos antes de que desaparezcan. Ritmo suave y accesible. */
 Core.register({
-  focus: 0.5, id: 'cosecha', title: 'Cosecha rápida', blurb: 'Recogé los cultivos antes de que se escondan.', time: CONFIG.cosecha.time, goal: CONFIG.cosecha.goal, goalLabel: 'Cosechas',
+  ambience: 'farm', focus: 0.5, id: 'cosecha', title: 'Cosecha rápida', blurb: 'Recogé los cultivos antes de que se escondan.', time: CONFIG.cosecha.time, goal: CONFIG.cosecha.goal, goalLabel: 'Cosechas',
   how: 'En la chacra van apareciendo maíz, mandioca y zapallo. Tocalos para cosecharlos antes de que se escondan. Juntá ' + CONFIG.cosecha.goal + '. Cada vez va más rápido y salen más topos: ¡no los toques! Si tocás un topo perdés 5 puntos.',
   thumb(c, w, h) { Art.thumbs.cosecha(c, w, h); },
   make() {
@@ -18,7 +18,7 @@ Core.register({
     return {
       reset() { moles = []; moleT = 3.5; crops = []; spots.forEach(s => s.crop = null); spawnT = .5; got = 0; parts = []; t = 0; bg = Art.fieldBG(); },
       down(x, y) {
-        for (const m of moles) { if (m.state !== 'up') continue; if (Math.hypot(x - m.sp.x, (y - (m.sp.y - 30 * m.sp.s)) * .85) < 46 * m.sp.s + 14) { m.state = 'hit'; m.ht = 0; Core.addScore(-5); Core.float(m.sp.x, m.sp.y - 80, '-5', '#ff9a8a'); Core.sfx('wrong'); return; } }
+        for (const m of moles) { if (m.state !== 'up') continue; if (Math.hypot(x - m.sp.x, (y - (m.sp.y - 30 * m.sp.s)) * .85) < 46 * m.sp.s + 14) { m.state = 'hit'; m.ht = 0; Core.addScore(-5); Core.float(m.sp.x, m.sp.y - 80, '-5', '#ff9a8a'); Core.sfx('squeak'); return; } }
         let best = null, bd = 1e9;
         for (const cr of crops) { if (cr.state !== 'grow') continue; const cy = cr.sp.y - 40 * cr.sp.s, d = Math.hypot(x - cr.sp.x, (y - cy) * .8); if (d < 64 * cr.sp.s + 14 && d < bd) { best = cr; bd = d; } }
         if (!best) return;

@@ -2,7 +2,7 @@
 /* Juego 5 — Apagá el fuego. Juego ficticio de cuidado ambiental (no es una práctica tradicional documentada).
    Agua ilimitada; una sola descarga por pulsación con pausa de 0,75 s. */
 Core.register({
-  focus: 0.6, id: 'fuego', title: 'Apagá el fuego', blurb: 'Cuidá las casas del incendio con tu balde.', time: CONFIG.fuego.time, goal: CONFIG.fuego.housesToWin, goalLabel: 'Casas a salvo',
+  ambience: 'fire', focus: 0.6, id: 'fuego', title: 'Apagá el fuego', blurb: 'Cuidá las casas del incendio con tu balde.', time: CONFIG.fuego.time, goal: CONFIG.fuego.housesToWin, goalLabel: 'Casas a salvo',
   how: 'Pequeños fuegos amenazan las casas. Mové el balde, tocá donde hay llamas y apagalas. El agua no se acaba, pero hay una pausa entre cada descarga. ¡Mantené a salvo al menos ' + CONFIG.fuego.housesToWin + ' de 4 casas!',
   thumb(c, w, h) { Art.thumbs.fuego(c, w, h); },
   make() {

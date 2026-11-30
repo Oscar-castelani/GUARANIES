@@ -21,3 +21,6 @@ Sonidos: solo tonos sintéticos simples, sin música. Portada: la integra el usu
 - En el Yaguareté-Abá se omitió la parte de «vengarse de sus enemigos» por la misma razón.
 - Las ilustraciones de personajes (mujeres, anciano, Pombero, yaguareté) están dibujadas por código, igual que el resto: son una aproximación, no ilustración profesional ni verificada culturalmente.
 - Los textos se editan en `js/stories.js` (máx. 10 páginas por cuento, incluida la carátula).
+
+## Sonido (nuevo)
+Todos los sonidos están **sintetizados por código** (js/sound.js), no son grabaciones: silbido del Pombero, canto/graznido de tucán, gruñido del yaguareté, crujir del fuego, agua, grillos, pájaros, música suave. Verifiqué por software que cada efecto produce sonido, pero **no pude escucharlos**: probar con auriselares/parlante y ajustar volúmenes. Si querés sonidos reales, se pueden reemplazar por archivos de audio con licencia libre.
