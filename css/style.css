@@ -143,3 +143,11 @@ body.hudov #hud{position:absolute;left:0;right:0;top:0;z-index:20;background:lin
 @media (orientation:portrait) and (max-width:700px){.sp-msg{display:block}#splash img{flex:1;min-height:0;height:auto;width:100%}}
 @media (orientation:landscape){#splash img{flex:1;min-height:0}}
 @media (orientation:portrait) and (max-width:700px){#splash{background:#0e2616}.sp-msg{padding-bottom:22px}#splash img{object-fit:contain;object-position:50% 30%}}
+/* recuadro blanco del texto: grande, sólido y centrado (como en los cuentos de ejemplo) */
+.pg-text{display:flex;flex-direction:column;justify-content:center;min-height:calc(var(--appH,100vh)*.3);padding:max(14px,env(safe-area-inset-top)) 84px 18px 84px;background:rgba(255,255,255,.93);border-bottom:4px solid rgba(0,0,0,.12);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.pg-text h2{font-size:calc(clamp(26px,6vw,62px)*var(--k,1))}
+.pg-text p{font-size:calc(clamp(20px,4.2vw,46px)*var(--k,1));line-height:1.28}
+.pg-text.cover p{font-size:calc(clamp(18px,3.4vw,34px)*var(--k,1))}
+.pg-text small{font-size:13px;opacity:.75;margin-top:8px}
+@media (max-height:460px){.pg-text{min-height:calc(var(--appH,100vh)*.34);padding:6px 66px 10px 66px}.pg-text h2{font-size:calc(clamp(22px,5.2vw,40px)*var(--k,1))}.pg-text p{font-size:calc(clamp(16px,3.5vw,30px)*var(--k,1))}.pg-text.cover p{font-size:calc(clamp(14px,2.8vw,22px)*var(--k,1))}}
+@media (orientation:portrait){.pg-text{padding-left:70px;padding-right:70px;min-height:calc(var(--appH,100vh)*.26)}}

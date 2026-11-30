@@ -12,7 +12,7 @@ const Story = (function () {
     irupe: { 0: ['sparkle'], 3: ['splash'], 4: ['splash', 'magic'], 5: ['magic'], 6: ['magic'], 7: ['sparkle'] }
   };
   function fit() {   // achica la letra hasta que el recuadro del texto se vea COMPLETO
-    const box = $('rtext'), maxH = window.innerHeight * .46; let k = 1;
+    const box = $('rtext'), maxH = window.innerHeight * .5; let k = 1;
     box.style.setProperty('--k', 1);
     while (box.offsetHeight > maxH && k > .45) { k -= .05; box.style.setProperty('--k', k.toFixed(2)); }
   }
