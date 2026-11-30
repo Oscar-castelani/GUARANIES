@@ -84,13 +84,13 @@ const Sound = (function () {
     pick: t => { const v = Math.floor(Math.random() * 3); if (v === 0) osc('sine', 500 * R(), 900, t, .08, .14); else if (v === 1) { osc('sine', 900 * R(), null, t, .04, .12); nz(t, .03, .06, 'highpass', 3000, null, .5); } else { osc('triangle', 600 * R(), 800, t, .05, .12); osc('triangle', 800 * R(), 1000, t + .05, .05, .09); } },
     plop: (t, n) => { osc('sine', 420, 160, t, .16, .18); marimba(t + .03, PENT[Math.min(7, n || 0)] * .5, .13); },
     wrong: t => { if (Math.random() < .5) osc('square', 200, 130, t, .25, .06); else { osc('sine', 300, 200, t, .06, .15); osc('sine', 280, 190, t + .12, .06, .12); } },
-    miss: t => nz(t, rnd(.15, .3), .09, 'highpass', rnd(2500, 3500), 2000, .7),
+    miss: t => nz(t, rnd(.12, .22), .05, 'bandpass', rnd(1200, 2000), 900, .8),
     rustle: t => CUES.miss(t),
     crunch_maiz: t => { nz(t, .16, .14, 'bandpass', 2600, 1800, 1.2); osc('sine', 600, 300, t, .06, .1); },
     crunch_mandioca: t => { osc('sine', 100, 55, t, .2, .22); nz(t, .14, .12, 'lowpass', 500, 250, 1); },
     crunch_zapallo: t => { osc('sine', 230, 150, t, .14, .2); nz(t, .06, .08, 'bandpass', 1500, 900, 1); },
-    splash: t => { const v = Math.floor(Math.random() * 3); nz(t, .4, .22, 'bandpass', 2200 - v * 400, 500, .8); osc('sine', 400 + v * 80, 150, t, .2, .08); },
-    hiss: t => nz(t, rnd(.35, .6), .1, 'highpass', rnd(4000, 5000), 3000, .5),
+    splash: t => { const v = Math.floor(Math.random() * 3); nz(t, .35, .1, 'bandpass', 1100 - v * 150, 350, .7); osc('sine', 260 + v * 40, 120, t, .18, .05); },
+    hiss: t => nz(t, rnd(.3, .45), .035, 'lowpass', 2200, 1200, .5),
     squeak: t => { const b = rnd(1600, 2300); osc('triangle', b, b * .65, t, .12, .13); osc('triangle', b * 1.1, b * .7, t + .13, .1, .1); },
     growl: t => { const v = Math.random() < .5; osc('sawtooth', v ? 82 : 66, v ? 58 : 44, t, 1.0, .12, .12, v ? null : [14, 5]); osc('sawtooth', 90, 62, t, 1.0, .08, .12); nz(t, 1, .1, 'lowpass', 320, 140, .7); },
     whistle: t => { const a = Math.floor(Math.random() * 3); whistle(t, a, .2); whistle(t + 1.6, a + 1, .16); },
@@ -105,7 +105,7 @@ const Sound = (function () {
   function bedStart(kind) {
     bedStop(); const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; const f = ctx.createBiquadFilter(), g = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain();
     f.type = kind === 'water' ? 'bandpass' : 'lowpass'; f.frequency.value = kind === 'water' ? 700 : kind === 'fire' ? 220 : 380; f.Q.value = kind === 'water' ? .8 : .5;
-    g.gain.value = kind === 'water' ? .06 : kind === 'fire' ? .05 : .035; l.frequency.value = kind === 'water' ? .35 : .12; lg.gain.value = kind === 'water' ? 250 : 130; l.connect(lg); lg.connect(f.frequency);
+    g.gain.value = kind === 'water' ? .06 : kind === 'fire' ? .022 : .035; l.frequency.value = kind === 'water' ? .35 : .12; lg.gain.value = kind === 'water' ? 250 : 130; l.connect(lg); lg.connect(f.frequency);
     s.connect(f); f.connect(g); g.connect(master); s.start(); l.start(); bed = { s, l, g };
   }
   function bedStop() { if (!bed) return; try { bed.g.gain.setTargetAtTime(0, now(), .15); bed.s.stop(now() + .6); bed.l.stop(now() + .6); } catch (e) {} bed = null; }
@@ -119,11 +119,11 @@ const Sound = (function () {
     farm: { bed: 'wind', tick: t => { if (P() < .2) chirp(t, .025); } },
     night: { bed: 'wind', tick: t => { if (P() < .75) cricket(t, .018); if (P() < .04) owl(t, .04); if (P() < .1) frog(t, .035); } },
     river: { bed: 'water', tick: t => { if (P() < .45) cricket(t, .015); if (P() < .12) frog(t, .035); } },
-    fire: { bed: 'fire', tick: t => { const n = P() < .6 ? 1 : 2; for (let i = 0; i < n; i++) nz(t + P() * .25, .05, .09, 'highpass', rnd(1500, 4000), null, .6); if (P() < .05) nz(t, .6, .04, 'lowpass', 500, 200, .6); } }
+    fire: { bed: 'fire', tick: t => { if (P() < .3) nz(t + P() * .2, .035, .03, 'bandpass', rnd(600, 1300), null, 1.4); if (P() < .08) osc('sine', rnd(90, 130), null, t, .25, .03, .05); } }
   };
   function startAmb(name) {
     const p = PROFILES[name]; if (!p || !ctx) return; bedStart(p.bed);
-    clearInterval(ambTimer); ambTimer = setInterval(() => { if (muted || paused || !ctx) return; try { p.tick(now()); } catch (e) {} }, name === 'fire' ? 160 : 600);
+    clearInterval(ambTimer); ambTimer = setInterval(() => { if (muted || paused || !ctx) return; try { p.tick(now()); } catch (e) {} }, name === 'fire' ? 420 : 600);
   }
   function ambience(name) { ambName = name || null; clearInterval(ambTimer); bedStop(); if (name && ctx) startAmb(name); }
 

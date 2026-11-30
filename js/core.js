@@ -42,7 +42,7 @@ const Core = (function () {
   }
   function showMenu() { showSection('menu'); }   // menú de juegos
   function openGame(id) {
-    ensureAudio(); goFull(); rotSkipped = false; Sound.music(null);
+    ensureAudio(); goFull(true); rotSkipped = false; Sound.music(null);
     cur = games[id]; score = 0; floats = [];
     if (endTimer) clearTimeout(endTimer);
     go('gameScreen');
@@ -54,7 +54,7 @@ const Core = (function () {
     showOverlay({ title: cur.title, text: cur.how, edu: '', b1: 'Jugar', f1: startPlay, b2: 'Menú', f2: showMenu, thumb: true });
   }
   function startPlay() {
-    ensureAudio(); hideOverlay();
+    ensureAudio(); goFull(true); hideOverlay();
     score = 0; floats = []; timeLeft = cur.time; $('scoreVal').textContent = '0'; setGoal(0, goalMax);
     inst.reset(); if (inst.start) inst.start();
     state = 'play'; Sound.music(null); Sound.ambience(cur.ambience);
@@ -164,11 +164,20 @@ const Core = (function () {
 
   /* ---------- aviso de girar el celular ---------- */
   let rotSkipped = false;
-  function pauseGame() {
+  function pauseGame(fs) {
     if (state !== 'play') return;
     state = 'pause'; Sound.ambience(null);
-    showOverlay({ title: 'Pausa', text: 'El juego quedó en pausa.', edu: '', b1: 'Continuar', f1: () => { hideOverlay(); state = 'play'; Sound.ambience(cur && cur.ambience); }, b2: 'Menú', f2: showMenu, thumb: false });
+    showOverlay({
+      title: fs === true ? 'Pantalla completa' : 'Pausa',
+      text: fs === true ? 'Este juego se juega a pantalla completa.' : 'El juego quedó en pausa.', edu: '',
+      b1: fs === true ? 'Seguir en pantalla completa' : 'Continuar',
+      f1: () => { if (fs === true) goFull(true); hideOverlay(); state = 'play'; Sound.ambience(cur && cur.ambience); },
+      b2: 'Menú', f2: showMenu, thumb: false
+    });
   }
+  /* los juegos se juegan a pantalla completa: si se sale de ella, se pausa hasta volver */
+  let wasFull = false;
+  function onFsChange() { setTimeout(resize, 150); if (fsEl()) wasFull = true; else if (wasFull && state === 'play') pauseGame(true); }
   function checkOrient() {
     const portrait = window.innerHeight > window.innerWidth, phone = Math.min(window.innerWidth, window.innerHeight) < 700;
     if (!portrait) rotSkipped = false;
@@ -221,7 +230,7 @@ const Core = (function () {
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) pauseGame();
     });
-    $('fsBtn').onclick = toggleFull; document.addEventListener('fullscreenchange', () => setTimeout(resize, 150)); document.addEventListener('webkitfullscreenchange', () => setTimeout(resize, 150));
+    $('fsBtn').onclick = toggleFull; document.addEventListener('fullscreenchange', onFsChange); document.addEventListener('webkitfullscreenchange', onFsChange);
     if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) $('fsBtn').classList.add('hidden');
     try {
       const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
