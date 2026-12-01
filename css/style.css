@@ -162,3 +162,12 @@ body.hudov #hud{position:absolute;left:0;right:0;top:0;z-index:20;background:lin
 @media (orientation:landscape) and (max-height:620px){.cards{gap:8px}.cards>.card{flex-basis:calc((100% - 16px)/3);max-width:calc((100% - 16px)/3)}.cards:has(>.card:nth-child(4)) .card canvas,.cards:has(>.card:nth-child(4)) .card .th{aspect-ratio:auto;width:100%;height:max(46px,calc((var(--appH,100vh) - 112px)/2 - 38px))}}
 #ovText{white-space:pre-line}
 .panel p#ovText{font-weight:bold}
+
+/* nombres del grupo en una esquina (se ve en el Inicio, secciones y cuentos; no dentro de los juegos) */
+#credits{position:fixed;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(3px,env(safe-area-inset-bottom));z-index:6;font:11px/1.2 Georgia,serif;color:rgba(255,255,255,.82);text-shadow:0 1px 2px #000,0 0 4px #000;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 16px)}
+#credits b{color:#ffd54a}
+#gameScreen:not(.hidden)~#credits{display:none}
+@media (max-width:520px){#credits{font-size:9.5px}#credits span{display:none}}
+#menu,#hub,#videos,#story{padding-bottom:24px!important}
+@media (orientation:landscape) and (max-height:620px){.cards:has(>.card:nth-child(4)) .card canvas,.cards:has(>.card:nth-child(4)) .card .th{height:max(44px,calc((var(--appH,100vh) - 138px)/2 - 38px))}}
+@media (orientation:landscape) and (max-height:620px){#hub .cards .card canvas{aspect-ratio:auto;width:100%;height:max(44px,min(calc(var(--appH,100vh)*.42),calc(var(--appH,100vh) - 176px)))}}

@@ -25,6 +25,7 @@ const Core = (function () {
   }
 
   /* ---------- HUD / puntaje ---------- */
+  function setScore(n) { score = Math.max(0, n); $('scoreVal').textContent = score; }
   function addScore(n) { score = Math.max(0, score + n); $('scoreVal').textContent = score; }
   function setGoal(v, max, label) {
     goalVal = v; if (max != null) goalMax = max; if (label) $('goalLbl').textContent = label;
@@ -254,7 +255,7 @@ const Core = (function () {
   }
 
   return {
-    W, H, view, drawBg, go, showSection, showMenu, goFull, toggleFull, get inst() { return inst; }, register, init, addScore, setGoal, float, finish, sfx,
+    W, H, view, drawBg, setScore, go, showSection, showMenu, goFull, toggleFull, get inst() { return inst; }, register, init, addScore, setGoal, float, finish, sfx,
     get score() { return score; }, get state() { return state; },
     get timeLeft() { return timeLeft; }, get timeUsed() { return cur ? cur.time - timeLeft : 0; }, get timeTotal() { return cur ? cur.time : 0; }
   };

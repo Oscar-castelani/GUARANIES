@@ -6,26 +6,35 @@ const StoryArt = (function () {
   const SKIN = ['#bd6a3c', '#8f4d27'];
 
   /* ---------- personajes ---------- */
-  function woman(key, dress, dress2, hair) {
+  function woman(key, dress, dress2, hair, scared) {
     return cache(key, () => mk(150, 272, x => {
       x.fillStyle = hair; x.beginPath(); x.moveTo(56, 56); x.bezierCurveTo(36, 100, 42, 170, 58, 214); x.lineTo(96, 208); x.bezierCurveTo(104, 150, 100, 100, 94, 56); x.closePath(); x.fill();
       [58, 80].forEach(px => { x.fillStyle = lg(x, px - 8, 0, px + 8, 0, [[0, SKIN[0]], [1, SKIN[1]]]); x.beginPath(); x.moveTo(px - 7, 220); x.lineTo(px + 7, 220); x.lineTo(px + 5, 262); x.lineTo(px - 5, 262); x.closePath(); x.fill(); x.fillStyle = shade(SKIN[1], -.1); ell(x, px + 3, 265, 13, 5); x.fill(); });
       x.fillStyle = lg(x, 36, 100, 112, 240, [[0, dress], [1, dress2]]); x.beginPath(); x.moveTo(50, 104); x.quadraticCurveTo(72, 96, 98, 104); x.lineTo(114, 238); x.quadraticCurveTo(74, 250, 34, 238); x.closePath(); x.fill();
       x.fillStyle = 'rgba(255,255,255,.35)'; x.beginPath(); x.moveTo(50, 104); x.quadraticCurveTo(72, 96, 98, 104); x.lineTo(94, 118); x.quadraticCurveTo(72, 112, 54, 118); x.closePath(); x.fill();
       x.fillStyle = '#e0a54a'; x.fillRect(48, 150, 54, 6);
-      [[46, 108, 38, 170, 9], [102, 108, 112, 168, 9]].forEach(a => { x.strokeStyle = SKIN[0]; x.lineWidth = a[4]; x.lineCap = 'round'; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(a[2], a[3]); x.stroke(); });
+      const armsPts = scared ? [[[46, 108], [40, 140], [62, 132]], [[102, 108], [112, 140], [92, 130]]] : [[[46, 108], [40, 140], [38, 172]], [[102, 108], [110, 140], [112, 170]]];
+      armsPts.forEach(a => { x.strokeStyle = SKIN[0]; x.lineWidth = 9; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(a[0][0], a[0][1]); x.lineTo(a[1][0], a[1][1]); x.lineTo(a[2][0], a[2][1]); x.stroke(); x.fillStyle = SKIN[0]; ell(x, a[2][0], a[2][1] + (scared ? 0 : 4), 5.4, 6); x.fill(); });
       x.fillStyle = SKIN[1]; x.fillRect(68, 86, 14, 18);
       x.fillStyle = lg(x, 56, 40, 92, 84, [[0, '#c9824f'], [1, '#9a5a30']]); ell(x, 76, 64, 18, 22); x.fill();
       x.fillStyle = hair; x.beginPath(); x.moveTo(56, 66); x.bezierCurveTo(48, 34, 70, 34, 80, 38); x.bezierCurveTo(96, 40, 98, 54, 95, 62); x.bezierCurveTo(88, 52, 70, 50, 62, 58); x.lineTo(58, 80); x.closePath(); x.fill();
-      x.fillStyle = '#fff'; ell(x, 83, 63, 3.4, 2.6); x.fill(); x.fillStyle = '#1a0f08'; ell(x, 84, 63, 1.9, 1.9); x.fill();
-      x.strokeStyle = '#1a0f08'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(78, 57.5); x.quadraticCurveTo(83, 55, 88, 57); x.stroke();
-      x.strokeStyle = '#7a4524'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(90, 66); x.quadraticCurveTo(93, 70, 89, 72); x.stroke();
-      x.strokeStyle = '#8a3a22'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(81, 77); x.quadraticCurveTo(86, 80, 90, 76); x.stroke();
+      if (scared) {   // cara de susto: ojos grandes, cejas arriba, boca abierta y una gota de sudor
+        x.fillStyle = '#fff'; ell(x, 83, 62.5, 4.8, 4.5); x.fill(); x.strokeStyle = '#1a0f08'; x.lineWidth = 1; x.stroke(); x.fillStyle = '#1a0f08'; ell(x, 84, 62.5, 1.7, 1.7); x.fill();
+        x.strokeStyle = '#1a0f08'; x.lineWidth = 1.8; x.beginPath(); x.moveTo(77, 53); x.quadraticCurveTo(83, 49, 89, 53); x.stroke();
+        x.strokeStyle = '#7a4524'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(90, 66); x.quadraticCurveTo(93, 70, 89, 72); x.stroke();
+        x.fillStyle = '#4a1410'; ell(x, 85.5, 77.5, 3.2, 4.4); x.fill(); x.strokeStyle = '#8a3a22'; x.lineWidth = 1.2; x.stroke();
+        x.fillStyle = '#9fd8f7'; x.beginPath(); x.moveTo(97, 50); x.quadraticCurveTo(100, 56, 97, 58); x.quadraticCurveTo(94, 56, 97, 50); x.fill();
+      } else {
+        x.fillStyle = '#fff'; ell(x, 83, 63, 3.4, 2.6); x.fill(); x.fillStyle = '#1a0f08'; ell(x, 84, 63, 1.9, 1.9); x.fill();
+        x.strokeStyle = '#1a0f08'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(78, 57.5); x.quadraticCurveTo(83, 55, 88, 57); x.stroke();
+        x.strokeStyle = '#7a4524'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(90, 66); x.quadraticCurveTo(93, 70, 89, 72); x.stroke();
+        x.strokeStyle = '#8a3a22'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(81, 77); x.quadraticCurveTo(86, 80, 90, 76); x.stroke();
+      }
       x.fillStyle = '#fff6e0'; for (let i = 0; i < 5; i++) { x.save(); x.translate(64, 44); x.rotate(i * 1.256); ell(x, 0, -5, 2.6, 5); x.fill(); x.restore(); } x.fillStyle = '#f2c230'; ell(x, 64, 44, 2.4, 2.4); x.fill();
     }));
   }
-  const yaci = () => woman('w_yaci', '#e9f1ff', '#9db8e6', '#14161c');
-  const arai = () => woman('w_arai', '#f4f6fa', '#b9c4d6', '#2a2630');
+  const yaci = sc => woman(sc ? 'w_yaci_s' : 'w_yaci', '#e9f1ff', '#9db8e6', '#14161c', sc);
+  const arai = sc => woman(sc ? 'w_arai_s' : 'w_arai', '#f4f6fa', '#b9c4d6', '#2a2630', sc);
 
   const jaguar = () => cache('jaguar', () => mk(260, 140, x => {
     const r = rng(21), G0 = '#e0b04c', G1 = '#b8821f', CR = '#f3e2b4', INK = '#1c1208';
@@ -145,16 +154,16 @@ const StoryArt = (function () {
   /* ---------- dibujo de una página ---------- */
   function bgImg(k) { return { forest: Art.huntBG, dawn: Art.huntBG, night: Art.nightBG, village: Art.villageBG, field: Art.fieldBG, river: riverBG }[k](); }
   const DRAW = {
-    elder: (c, o) => blit(c, Art.elder(), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 1),
-    hunter: (c, o) => blit(c, Art.hunter(), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 1),
-    yaci: (c, o) => blit(c, yaci(), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 1),
-    arai: (c, o) => blit(c, arai(), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 1),
+    elder: (c, o) => { blit(c, Art.elder(), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 1); limbs(c, o); },
+    hunter: (c, o) => { blit(c, Art.hunter(), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 1); limbs(c, o); },
+    yaci: (c, o) => blit(c, yaci(o.scared), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 1),
+    arai: (c, o) => blit(c, arai(o.scared), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 1),
     jaguar: (c, o) => blit(c, jaguar(), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 1),
     pombero: (c, o) => blit(c, pombero(), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 1),
     yerba: (c, o) => { blit(c, yerba(), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 1); if (o.glow) { const R = 130 * (o.s || 1), gy = o.y - 70 * (o.s || 1); c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = rg(c, o.x, gy, 6, R, [[0, 'rgba(255,255,200,.55)'], [1, 'rgba(255,255,200,0)']]); c.fillRect(o.x - R, gy - R, R * 2, R * 2); c.restore(); } },
     mate: (c, o) => blit(c, mate(), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 1),
     house: (c, o) => blit(c, Art.house(false), o.x, o.y, o.s || 1, o.flip, o.a, 0, .5, 176 / 190),
-    animal: (c, o) => Art.drawAnimal(c, o.k, o.x, o.y, o.s || 1, o.flip, o.t || 0, o.a),
+    animal: (c, o) => Art.drawAnimal(c, o.k, o.x, o.y, o.s || 1, o.flip, o.tt || 0, o.a),
     bird: (c, o) => bird(c, o.k, o.x, o.y, o.s || 1, o.flip),
     toucan: (c, o) => blit(c, Art.toucan(), o.x, o.y, o.s || 1, o.flip, 1, 0, .5, .8),
     moon: (c, o) => moon(c, o.x, o.y, o.r || 40, o.glow),
@@ -174,6 +183,18 @@ const StoryArt = (function () {
     glow: (c, o) => { c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = rg(c, o.x, o.y, 4, o.r || 100, [[0, o.col || 'rgba(255,240,170,.6)'], [1, 'rgba(255,240,170,0)']]); c.fillRect(o.x - (o.r || 100), o.y - (o.r || 100), (o.r || 100) * 2, (o.r || 100) * 2); c.restore(); }
   };
   function hib(c, o) { c.save(); c.translate(o.x, o.y); c.scale(o.s || 1, o.s || 1); for (let i = 0; i < 5; i++) { c.save(); c.rotate(i * 1.2566); c.fillStyle = lg(c, 0, 0, 0, -26, [[0, '#d8341a'], [1, '#ff9a2a']]); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-14, -8, -14, -26, 0, -28); c.bezierCurveTo(14, -26, 14, -8, 0, 0); c.fill(); c.restore(); } c.restore(); }
+
+  /* brazos y manos del anciano/cazador (el sprite base no los trae porque el arco los dibuja aparte) */
+  function limbs(c, o) {
+    const s = o.s || 1, sk = ['#bd6a3c', '#8f4d27']; c.save(); c.translate(o.x, o.y); c.scale(o.flip ? -s : s, s); c.translate(-75, -272); if (o.a != null) c.globalAlpha = o.a;
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    const arm = (pts, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.stroke(); };
+    const hand = (x, y, col) => { c.fillStyle = col; ell(c, x, y, 6.6, 7.4); c.fill(); c.strokeStyle = shade(col, -.25); c.lineWidth = 1; for (let i = -1; i <= 2; i++) { c.beginPath(); c.moveTo(x + i * 2.6 - 1.3, y + 3); c.lineTo(x + i * 2.6 - 1.3, y + 8); c.stroke(); } };
+    arm([[56, 112], [48, 142], [46, 170]], sk[1], 10); hand(46, 174, sk[1]);
+    if (o.pose === 'offer') { arm([[88, 110], [114, 140], [138, 128]], sk[0], 11); hand(142, 126, sk[0]); blit(c, mate(), 146, 128, .5, false, 1, 0, .5, 1); }
+    else { arm([[88, 110], [98, 142], [100, 170]], sk[0], 11); hand(100, 174, sk[0]); }
+    c.restore();
+  }
 
   function render(page) {
     return mk(960, 540, c => {

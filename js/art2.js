@@ -317,10 +317,11 @@
         const cx = t.x + dir * 18 * sc, cy = t.y - 36 * sc;
         spots.push({ x: cx, y: cy, r: Math.max(28, 52 * sc + 4), found: false, sc, hx: t.x + dir * 40 * sc, hy: t.y - 56 * sc });
         // hojas que tapan cola/abdomen/patas (nunca cabeza ni pico)
-        leaf(x, t.x - dir * 40 * sc, t.y + 18 * sc, 66 * sc, 15 * sc, dir > 0 ? -.85 : Math.PI + .85, '#3a9446');
-        leaf(x, t.x + dir * 8 * sc, t.y + 36 * sc, 52 * sc, 12 * sc, dir > 0 ? -1.9 : Math.PI + 1.9, '#2f8a40');
-        if (true) leaf(x, t.x - dir * 14 * sc, t.y + 30 * sc, 60 * sc, 13 * sc, dir > 0 ? -.35 : Math.PI + .35, '#46a04c');
-        leaf(x, t.x + dir * 22 * sc, t.y + 8 * sc, 50 * sc, 12 * sc, dir > 0 ? -.25 : Math.PI + .25, '#2f8a40');
+        const occ = o.occ != null ? o.occ : .7, kk = .55 + .45 * occ;   // cuánto lo tapan las hojas (sube con el nivel)
+        leaf(x, t.x - dir * 40 * sc, t.y + 18 * sc, 66 * sc * kk, 15 * sc * kk, dir > 0 ? -.85 : Math.PI + .85, '#3a9446');
+        leaf(x, t.x + dir * 8 * sc, t.y + 36 * sc, 52 * sc * kk, 12 * sc * kk, dir > 0 ? -1.9 : Math.PI + 1.9, '#2f8a40');
+        if (occ > .35) leaf(x, t.x - dir * 14 * sc, t.y + 30 * sc, 60 * sc * kk, 13 * sc * kk, dir > 0 ? -.35 : Math.PI + .35, '#46a04c');
+        if (occ > .6) leaf(x, t.x + dir * 22 * sc, t.y + 8 * sc, 50 * sc * kk, 12 * sc * kk, dir > 0 ? -.25 : Math.PI + .25, '#2f8a40');
       });
       // primer plano: hojas y flores (alejadas de cabezas)
       const ok = (px, py, rad) => spots.every(s => Math.hypot(px - s.x, py - s.y) > s.r + rad + 18);
