@@ -71,7 +71,8 @@ const Core = (function () {
         text: text + ' · Puntos: ' + score,
         edu: CONFIG.SHOW_EDU ? EDU[cur.id] : '',
         b1: 'Volver a jugar', f1: retry, b2: 'Menú', f2: showMenu, thumb: false,
-        ...(win && opts && opts.next ? { b1: 'Siguiente nivel', f1: () => { inst.nextLevel(); retry(); }, b2: 'Salir' } : {})
+        ...(win && opts && opts.next ? { b1: 'Siguiente nivel', f1: () => { inst.nextLevel(); retry(); }, b2: 'Salir' } : {}),
+        ...(win && opts && opts.final ? { title: opts.final.title, text: opts.final.text, edu: '', b1: 'Volver a empezar', f1: () => { inst.restart(); retry(); }, b2: 'Menú' } : {})
       });
     }, 900);
   }
@@ -255,6 +256,6 @@ const Core = (function () {
   return {
     W, H, view, drawBg, go, showSection, showMenu, goFull, toggleFull, get inst() { return inst; }, register, init, addScore, setGoal, float, finish, sfx,
     get score() { return score; }, get state() { return state; },
-    get timeLeft() { return timeLeft; }, get timeTotal() { return cur ? cur.time : 0; }
+    get timeLeft() { return timeLeft; }, get timeUsed() { return cur ? cur.time - timeLeft : 0; }, get timeTotal() { return cur ? cur.time : 0; }
   };
 })();

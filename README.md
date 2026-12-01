@@ -1,4 +1,4 @@
-# Aventura Guaraní — cinco minijuegos web
+# Los Guaraníes — minijuegos, cuentos y videos
 
 Sitio estático (HTML5 + CSS + JavaScript, Canvas 2D, sin dependencias ni servidor). Sin anuncios, registro ni datos personales.
 Al abrir muestra 3 segundos la portada (`assets/portada.jpg`, reemplazable) y luego el menú de juegos; se puede saltar tocando.

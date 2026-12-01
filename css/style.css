@@ -151,3 +151,14 @@ body.hudov #hud{position:absolute;left:0;right:0;top:0;z-index:20;background:lin
 .pg-text small{font-size:13px;opacity:.75;margin-top:8px}
 @media (max-height:460px){.pg-text{min-height:calc(var(--appH,100vh)*.34);padding:6px 66px 10px 66px}.pg-text h2{font-size:calc(clamp(22px,5.2vw,40px)*var(--k,1))}.pg-text p{font-size:calc(clamp(16px,3.5vw,30px)*var(--k,1))}.pg-text.cover p{font-size:calc(clamp(14px,2.8vw,22px)*var(--k,1))}}
 @media (orientation:portrait){.pg-text{padding-left:70px;padding-right:70px;min-height:calc(var(--appH,100vh)*.26)}}
+
+/* tarjetas: de a 3 por fila y centradas */
+.cards{display:flex!important;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:14px;width:min(1000px,100%)}
+.cards>.card{flex:0 0 calc((100% - 28px)/3);max-width:calc((100% - 28px)/3);min-width:0}
+.menu-head{margin-top:auto!important}
+.cards:last-child,.menu-foot{margin-bottom:auto}
+.card b{overflow-wrap:anywhere}
+@media (max-width:700px){.cards{gap:8px}.cards>.card{flex-basis:calc((100% - 16px)/3);max-width:calc((100% - 16px)/3)}.card b{font-size:13px;line-height:1.15}.card .t{padding:4px 6px 6px}}
+@media (orientation:landscape) and (max-height:620px){.cards{gap:8px}.cards>.card{flex-basis:calc((100% - 16px)/3);max-width:calc((100% - 16px)/3)}.cards:has(>.card:nth-child(4)) .card canvas,.cards:has(>.card:nth-child(4)) .card .th{aspect-ratio:auto;width:100%;height:max(46px,calc((var(--appH,100vh) - 112px)/2 - 38px))}}
+#ovText{white-space:pre-line}
+.panel p#ovText{font-weight:bold}

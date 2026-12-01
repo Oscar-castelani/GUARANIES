@@ -5,17 +5,23 @@ Core.register({
   how: 'Hay ' + CONFIG.tucanes.count + ' tucanes escondidos en la selva. Tocá cada uno cuando lo encuentres. ¡Cuidado con otras aves y flores parecidas!',
   thumb(c, w, h) { Art.thumbs.tucanes(c, w, h); },
   make() {
-    let filler, scene, found, t, rings, misses, idle, level = 1;
+    let filler, scene, found, t, rings, misses, idle, level = 1, total = 0;
+    const LEVELS = CONFIG.tucanes.levels, fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
     return {
       nextLevel() { level++; },
-      reset() { filler = Art.cache('tucFiller', () => Art.tucanScene(4242, { count: 0, decoys: 0 }).canvas); Core.setGoal(0, CONFIG.tucanes.count, 'Nivel ' + level); scene = Art.tucanScene((Math.random() * 1e9) | 0, { decoys: Math.min(16, 8 + (level - 1) * 2), sMin: Math.max(.44, .56 - (level - 1) * .03), sRange: .14 }); found = 0; t = 0; idle = 0; rings = []; misses = []; },
+      restart() { level = 1; total = 0; },
+      reset() { filler = Art.cache('tucFiller', () => Art.tucanScene(4242, { count: 0, decoys: 0 }).canvas); Core.setGoal(0, CONFIG.tucanes.count, 'Nivel ' + level + '/' + LEVELS); scene = Art.tucanScene((Math.random() * 1e9) | 0, { decoys: Math.min(16, 8 + (level - 1) * 2), sMin: Math.max(.44, .56 - (level - 1) * .03), sRange: .14 }); found = 0; t = 0; idle = 0; rings = []; misses = []; },
       down(x, y) {
         for (const s of scene.spots) {
           if (s.found) continue;
           if (Math.hypot(x - s.x, y - s.y) <= s.r) {
             s.found = true; idle = 0; found++; Core.addScore(CONFIG.tucanes.pointsEach); Core.setGoal(found); Core.sfx('tucan');
             Core.float(s.x, s.y - 30, '+' + CONFIG.tucanes.pointsEach, '#ffe27a');
-            if (found >= CONFIG.tucanes.count) Core.finish(true, '¡Encontraste los ' + found + ' tucanes!', { next: true });
+            if (found >= CONFIG.tucanes.count) {
+              total += Core.timeUsed;
+              if (level >= LEVELS) Core.finish(true, '', { final: { title: '¡Completaste los ' + LEVELS + ' niveles!', text: 'DESAFÍA A OTRO COMPAÑERO\nESTE ES TU TIEMPO: ' + fmt(total) } });
+              else Core.finish(true, '¡Nivel ' + level + ' completo! Tiempo total: ' + fmt(total), { next: true });
+            }
             return;
           }
         }
