@@ -15,6 +15,7 @@ Los videos y sus títulos se editan en `js/content.js` (`VIDEOS`). Las vistas pr
 | Llená la canasta | 75 s | 25 alimentos correctos (provisional) con distractores |
 | Cosecha rápida | 90 s | 40 cosechas (provisional); más rápido y más topos con el tiempo |
 | Apagá el fuego | 60 s | Salvar ≥2 de 4 casas (provisional); agua ilimitada, pausa 0,75 s |
+| Fruta al ritmo | sin tiempo | 21 niveles de plataformas de ritmo (cubo, nave, bola, UFO, ola, robot, araña, columpio); modo práctica |
 | Luciérnagas en la noche | 60 s | 30 luces (provisional); las doradas valen más |
 
 Todos los valores están en `js/content.js` (`CONFIG`) para ajustarlos tras las pruebas. Los textos educativos (`EDU`) son **borradores sin verificar**; poné `SHOW_EDU:false` hasta validarlos.

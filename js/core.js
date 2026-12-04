@@ -46,7 +46,7 @@ const Core = (function () {
     ensureAudio(); goFull(true); rotSkipped = false; Sound.music(null);
     cur = games[id]; score = 0; floats = [];
     if (endTimer) clearTimeout(endTimer);
-    go('gameScreen');
+    go('gameScreen'); document.querySelector('.hud-item.timer').style.display = cur.noTimer ? 'none' : '';
     resize();
     inst = cur.make(); timeLeft = cur.time;
     $('scoreVal').textContent = '0'; goalMax = cur.goal; setGoal(0, cur.goal, cur.goalLabel);
@@ -168,12 +168,12 @@ const Core = (function () {
   let rotSkipped = false;
   function pauseGame(fs) {
     if (state !== 'play') return;
-    state = 'pause'; Sound.ambience(null);
+    state = 'pause'; Sound.ambience(null); Sound.pause(true);
     showOverlay({
       title: fs === true ? 'Pantalla completa' : 'Pausa',
       text: fs === true ? 'Este juego se juega a pantalla completa.' : 'El juego quedó en pausa.', edu: '',
       b1: fs === true ? 'Seguir en pantalla completa' : 'Continuar',
-      f1: () => { if (fs === true) goFull(true); hideOverlay(); state = 'play'; Sound.ambience(cur && cur.ambience); },
+      f1: () => { if (fs === true) goFull(true); hideOverlay(); state = 'play'; Sound.pause(false); Sound.ambience(cur && cur.ambience); },
       b2: 'Menú', f2: showMenu, thumb: false
     });
   }
@@ -194,9 +194,9 @@ const Core = (function () {
     const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
     if (!cur || !inst) return;
     if (state === 'play') {
-      timeLeft -= dt; updateTime();
+      if (!cur.noTimer) { timeLeft -= dt; updateTime(); }
       inst.update(dt);
-      if (timeLeft <= 0 && state === 'play') { timeLeft = 0; updateTime(); inst.timeUp(); }
+      if (!cur.noTimer && timeLeft <= 0 && state === 'play') { timeLeft = 0; updateTime(); inst.timeUp(); }
     } else if (state === 'ending') inst.update(dt);
     ctx.setTransform(k, 0, 0, k, -view.offX * k, -view.offY * k);
     inst.draw(ctx);

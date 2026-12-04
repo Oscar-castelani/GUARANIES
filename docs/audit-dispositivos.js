@@ -3,7 +3,7 @@
    y horizontal con barras del navegador (-56 px de alto). */
 const { chromium } = require('playwright');
 const VP = [[360,800],[360,820],[360,840],[360,780],[360,880],[384,832],[384,854],[390,844],[393,852],[393,873],[411,906],[412,892],[412,898],[412,915],[420,907],[352,355],[360,400],[720,640],[794,716]];
-const GAMES = ['arco','tucanes','canasta','cosecha','fuego','luciernagas'];
+const GAMES = ['arco','tucanes','canasta','cosecha','fuego','luciernagas','ritmo'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   const from = +process.argv[2] || 0, to = +process.argv[3] || VP.length, outF = process.argv[4] || 'audit-out.json';

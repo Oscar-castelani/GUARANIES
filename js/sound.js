@@ -97,8 +97,41 @@ const Sound = (function () {
     tucan: t => { toucan(t, .1); bell(t + .7, pick(PENT), .07); },
     chirp: t => chirp(t, .05), owl: t => owl(t, .07), frog: t => frog(t, .06),
     win: t => { const s = pick([[523, 659, 784, 1046], [440, 554, 659, 880], [587, 740, 880, 1175]]); s.forEach((f, i) => osc('triangle', f, f, t + i * .11, .25, .12)); },
+    gd_jump: t => osc('triangle', 520 * R(), 880, t, .07, .05, .003),
+    gd_click: t => osc('square', 700, 900, t, .04, .06, .003),
+    gd_orb: t => { osc('sine', 880, 1320, t, .12, .12, .004); osc('triangle', 1760, null, t + .03, .1, .05, .004); },
+    gd_pad: t => { osc('sine', 260, 760, t, .16, .16, .005); },
+    gd_portal: t => { osc('sawtooth', 200, 1200, t, .28, .06, .01); nz(t, .25, .05, 'bandpass', 600, 3000, 1.5); },
+    gd_death: t => { nz(t, .5, .26, 'lowpass', 1800, 150, .8); osc('sine', 180, 40, t, .45, .3, .003); osc('square', 320, 60, t, .3, .06, .003); },
+    gd_win: t => { [523, 659, 784, 1046, 1318].forEach((f, i) => { osc('triangle', f, f, t + i * .09, .3, .1, .005); osc('sine', f * 2, f * 2, t + i * .09, .25, .04, .005); }); },
     lose: t => { const s = pick([[392, 330, 262], [349, 294, 233]]); s.forEach((f, i) => osc('triangle', f, f, t + i * .15, .28, .1)); }
   };
+  /* ---- motor de ritmo (juego «Fruta al ritmo»): bombo, tambor, bajo y melodía que cambian por nivel ---- */
+  const SCALES = { majp: [0, 2, 4, 7, 9], min: [0, 2, 3, 5, 7, 8, 10], phr: [0, 1, 3, 5, 7, 8, 10], dor: [0, 2, 3, 5, 7, 9, 10], harm: [0, 2, 3, 5, 7, 8, 11] };
+  let rh = null;
+  function rhythm(cfg) {
+    if (rh) { clearInterval(rh.timer); rh = null; } if (!cfg || muted) return; if (!ensure()) return;
+    rh = { cfg, step: 0, next: now() + .08, timer: null }; rh.timer = setInterval(rhTick, 25);
+  }
+  function rhTick() {
+    if (!rh || !ctx) return; if (muted || paused) { rh.next = Math.max(rh.next, now() + .05); return; }
+    const spb = 60 / rh.cfg.bpm / 4; let guard = 0; while (rh.next < now() + .15 && guard++ < 8) { try { rhStep(rh.step, rh.next); } catch (e) {} rh.step++; rh.next += spb; }
+  }
+  function rhStep(i, t) {
+    const c = rh.cfg, st = c.style, bar = Math.floor(i / 16), j = i % 16, sc = SCALES[c.scale] || SCALES.min;
+    const rootF = 110 * Math.pow(2, ((c.root || 0) + [0, 0, -4, -2, 0, -5, -4, -2][bar % 8]) / 12);
+    const kicks = [[0, 8], [0, 6, 8, 14], [0, 4, 8, 12], [0, 3, 6, 8, 11, 14]][st] || [0, 8];
+    if (kicks.indexOf(j) >= 0) { osc('sine', 150, 45, t, .17, .24, .003); nz(t, .02, .04, 'lowpass', 600, null, 1); }
+    if (j === 4 || j === 12) { nz(t, .13, .07, 'bandpass', 1800, 900, 1.2); osc('triangle', 230, 160, t, .07, .05, .003); }
+    if (j % 2 === 0 || st >= 2) nz(t, .03, st >= 2 ? .035 : .025, 'highpass', 7000, null, .6);
+    if ((st === 1 || st === 3) && (j === 2 || j === 10)) osc('sine', 210, 130, t, .1, .08, .003);   // tambor de la selva
+    const bass = [[0, 8], [0, 3, 6, 8, 11, 14], [0, 2, 4, 6, 8, 10, 12, 14], [0, 1, 3, 4, 6, 8, 9, 11, 12, 14]][st] || [0, 8];
+    if (bass.indexOf(j) >= 0) osc(st >= 3 ? 'sawtooth' : 'square', rootF / 2, null, t, .15, .08, .005);
+    if (j % 2 === 0 || st === 3) {
+      const k = (c.seed * 7 + i * 3 + bar * 5) % 11, idx = (k + (j >> 1) * 2 + bar) % sc.length, oct = (k % 4 === 0) ? 4 : 2;
+      if (k % 3 !== 0 || st === 3) osc(c.lead || 'triangle', rootF * oct * Math.pow(2, sc[idx] / 12), null, t, .11, .035, .004);
+    }
+  }
   function cue(name, arg) { if (muted || !ensure() || !CUES[name]) return; try { CUES[name](now(), arg); } catch (e) {} }
 
   /* ---- ambientes (uno distinto por juego / escena) ---- */
@@ -158,7 +191,7 @@ const Sound = (function () {
   function startMusic() { if (!ctx) return; clearTimeout(musicTimer); mstep = 0; mi = 2; musicLoop(); }
   function music(name) { if (name === theme) return; theme = name || null; clearTimeout(musicTimer); musicTimer = null; if (theme && ctx) startMusic(); }
   /* Inicio y lista de cuentos: tema «hub». El lector lo elige cada cuento. Juegos, videos y menú de juegos: sin música. */
-  function screen(id) { if (id === 'hub' || id === 'story') music('hub'); else if (id !== 'reader') music(null); if (id !== 'gameScreen' && id !== 'reader') ambience(null); }
+  function screen(id) { if (id !== 'gameScreen') rhythm(null); if (id === 'hub' || id === 'story') music('hub'); else if (id !== 'reader') music(null); if (id !== 'gameScreen' && id !== 'reader') ambience(null); }
   function setMuted(m) { muted = m; if (master) master.gain.setTargetAtTime(m ? 0 : VOL, ctx.currentTime, .05); if (!m) ensure(); }
   function pause(p) { paused = p; if (master && !muted) master.gain.setTargetAtTime(p ? 0 : VOL, ctx.currentTime, .05); }
 
@@ -171,5 +204,5 @@ const Sound = (function () {
     return { rms: +Math.sqrt(s / d.length).toFixed(4), approxHz: Math.round(zc / 2 / sec) };
   }
   function level() { if (!an) return -1; const d = new Uint8Array(an.fftSize); an.getByteTimeDomainData(d); let m = 0; for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i] - 128)); return m; }
-  return { level, get state() { return ctx ? ctx.state : 'sin-contexto'; }, get theme() { return theme; }, get amb() { return ambName; }, ensure, cue, ambience, music, screen, setMuted, pause, _render, CUES: () => Object.keys(CUES), THEMES: () => Object.keys(THEMES), PROFILES: () => Object.keys(PROFILES) };
+  return { level, get state() { return ctx ? ctx.state : 'sin-contexto'; }, get theme() { return theme; }, get amb() { return ambName; }, ensure, cue, ambience, music, rhythm, screen, setMuted, pause, _render, CUES: () => Object.keys(CUES), THEMES: () => Object.keys(THEMES), PROFILES: () => Object.keys(PROFILES) };
 })();

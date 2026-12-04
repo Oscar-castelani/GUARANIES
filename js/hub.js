@@ -23,7 +23,7 @@ const Hub = (function () {
     c.restore();
   }
   const HUB = [
-    { id: 'hubGames', title: 'Juegos', blurb: 'Seis minijuegos para jugar.', go: () => Core.showMenu(),
+    { id: 'hubGames', title: 'Juegos', blurb: 'Siete minijuegos para jugar.', go: () => Core.showMenu(),
       thumb: (c, w, h) => Art.thumbs.hubGames(c, w, h) },
     { id: 'hubVideos', title: 'Videos', blurb: 'Mirá videos sobre los guaraníes.', go: () => Core.showSection('videos'),
       thumb: (c, w, h) => Art.thumbs.hubVideos(c, w, h) },

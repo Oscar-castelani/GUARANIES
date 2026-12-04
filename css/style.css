@@ -171,3 +171,4 @@ body.hudov #hud{position:absolute;left:0;right:0;top:0;z-index:20;background:lin
 #menu,#hub,#videos,#story{padding-bottom:24px!important}
 @media (orientation:landscape) and (max-height:620px){.cards:has(>.card:nth-child(4)) .card canvas,.cards:has(>.card:nth-child(4)) .card .th{height:max(44px,calc((var(--appH,100vh) - 138px)/2 - 38px))}}
 @media (orientation:landscape) and (max-height:620px){#hub .cards .card canvas{aspect-ratio:auto;width:100%;height:max(44px,min(calc(var(--appH,100vh)*.42),calc(var(--appH,100vh) - 176px)))}}
+@media (orientation:landscape) and (max-height:620px){.cards:has(>.card:nth-child(7)) .card canvas,.cards:has(>.card:nth-child(7)) .card .th{height:max(34px,calc((var(--appH,100vh) - 138px)/3 - 36px))}}

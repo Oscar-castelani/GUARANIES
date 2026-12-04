@@ -24,3 +24,9 @@ Sonidos: solo tonos sintéticos simples, sin música. Portada: la integra el usu
 
 ## Sonido (nuevo)
 Todos los sonidos están **sintetizados por código** (js/sound.js), no son grabaciones: silbido del Pombero, canto/graznido de tucán, gruñido del yaguareté, crujir del fuego, agua, grillos, pájaros, música suave. Verifiqué por software que cada efecto produce sonido, pero **no pude escucharlos**: probar con auriselares/parlante y ajustar volúmenes. Si querés sonidos reales, se pueden reemplazar por archivos de audio con licencia libre.
+
+## Fruta al ritmo (nuevo)
+- Es un juego de ritmo del estilo «un toque, esquivar y cambiar de modo». **Niveles, arte, nombres y música son originales**: no copian ningún nivel ni la música de un juego comercial. Los 21 niveles siguen la **progresión de dificultad y de modos** de una serie de niveles principales (del más fácil al más difícil), pero están generados por código con patrones propios.
+- **Validación:** `node docs/ritmo-validar.js` hace que un robot (con la misma física) termine los 21 niveles. Eso prueba que se **pueden** pasar, no que sean cómodos para una persona: la dificultad real para chicos hay que probarla jugando. El modo práctica (puntos de control) viene activado por defecto.
+- La música y los efectos están sintetizados por código (no se pudieron escuchar desde acá).
+- Pendiente probable: ajustar la dificultad de los niveles altos y la cantidad de puntos de control tras probar con visitantes.

@@ -61,6 +61,15 @@ Art.thumbs = (function () {
     [[260, 250, 0, 0], [420, 340, 1.5, 0], [560, 230, 3, 1], [660, 330, .8, 0], [340, 410, 2.2, 0], [500, 300, 4, 0]].forEach(f => Art.drawFirefly(c, f[0], f[1], 1.9, 1, !!f[3], f[2]));
     Art.drawJar(c, 720, 430, .7);
   });
+  T.ritmo = (c, w, h) => scene(c, w, h, Art.huntBG(), 120, 150, 600, c => {
+    c.fillStyle = 'rgba(120,30,160,.28)'; c.fillRect(0, 0, 960, 540);
+    c.fillStyle = Art.lg(c, 0, 420, 0, 540, [[0, '#7a4a24'], [1, '#2a1608']]); c.fillRect(0, 420, 960, 130); c.fillStyle = '#6aa03a'; c.fillRect(0, 420, 960, 7);
+    const sp = x => { c.beginPath(); c.moveTo(x, 420); c.lineTo(x + 21, 378); c.lineTo(x + 42, 420); c.closePath(); c.fillStyle = '#26160c'; c.fill(); c.strokeStyle = '#ff7a2a'; c.lineWidth = 3; c.stroke(); };
+    sp(330); sp(372); sp(640); c.fillStyle = Art.lg(c, 0, 336, 0, 420, [[0, '#8a5a2c'], [1, '#5a3a1a']]); c.fillRect(520, 336, 84, 84); c.strokeStyle = '#1a0f08'; c.lineWidth = 3; c.strokeRect(520, 336, 84, 84);
+    c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = Art.rg(c, 330, 290, 4, 80, [[0, 'rgba(255,200,80,.6)'], [1, 'rgba(255,200,80,0)']]); c.fillRect(250, 210, 160, 160); c.restore();
+    Art.blit(c, Art.food('mandarina'), 360, 292, .9, false, 1, .5);
+    c.strokeStyle = '#30c8ff'; c.lineWidth = 6; c.beginPath(); c.ellipse(740, 340, 20, 70, 0, 0, 7); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 2; c.beginPath(); c.ellipse(740, 340, 12, 58, 0, 0, 7); c.stroke();
+  });
   /* tarjetas del inicio */
   T.hubGames = (c, w, h) => {
     const cells = [T.arco, T.tucanes, T.canasta, T.fuego], cw = w / 2, ch = h / 2;
